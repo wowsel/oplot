@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.claude
+e2e
+spike
+tests
+docs
+tools
+public/assets/ground.png
+public/assets/preview.png
+.env
+.env.*
+openrouter
+*.local

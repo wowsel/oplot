@@ -1,0 +1,30 @@
+{
+ "commit": "038024d",
+ "seeds": 200,
+ "rows": {
+  "reckless+infiltrators+knights": {
+   "games": 200,
+   "won": 0.995,
+   "kingFalls": 6.985,
+   "free": 2.1,
+   "firstCostly": 3,
+   "score": 8291.778894472362
+  },
+  "steady+infiltrators+knights": {
+   "games": 200,
+   "won": 0.975,
+   "kingFalls": 9.67,
+   "free": 2.74,
+   "firstCostly": 4,
+   "score": 8078.358974358975
+  },
+  "sensible+infiltrators+knights": {
+   "games": 200,
+   "won": 1,
+   "kingFalls": 11.035,
+   "free": 2.595,
+   "firstCostly": 4,
+   "score": 7683.47
+  }
+ }
+}

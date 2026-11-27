@@ -1,0 +1,30 @@
+{
+ "commit": "038024d",
+ "seeds": 200,
+ "rows": {
+  "reckless+tartower": {
+   "games": 200,
+   "won": 0.78,
+   "kingFalls": 10.355,
+   "free": 1.96,
+   "firstCostly": 2,
+   "score": 7417.923076923077
+  },
+  "steady+tartower": {
+   "games": 200,
+   "won": 0.76,
+   "kingFalls": 12.865,
+   "free": 2.17,
+   "firstCostly": 2,
+   "score": 7143.440789473684
+  },
+  "sensible+tartower": {
+   "games": 200,
+   "won": 0.995,
+   "kingFalls": 15.775,
+   "free": 2.625,
+   "firstCostly": 4,
+   "score": 7245.467336683417
+  }
+ }
+}

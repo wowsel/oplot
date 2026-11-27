@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "music": {
+    "dawn": {
+      "file": "music/dawn.mp3",
+      "loop": false,
+      "gain": 1
+    },
+    "title": {
+      "file": "music/title.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 69.546553
+    },
+    "day": {
+      "file": "music/day.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 82.824308
+    },
+    "night": {
+      "file": "music/night.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 100.866599
+    },
+    "night.late": {
+      "file": "music/night.late.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 93.406236
+    },
+    "day.stonepass": {
+      "file": "music/day.stonepass.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 103.360159
+    },
+    "night.stonepass": {
+      "file": "music/night.stonepass.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 82.011882
+    },
+    "day.serpentine": {
+      "file": "music/day.serpentine.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 80.459955
+    },
+    "night.serpentine": {
+      "file": "music/night.serpentine.mp3",
+      "loop": true,
+      "gain": 1,
+      "loopStart": 0.502971,
+      "loopEnd": 96.503016
+    },
+    "victory": {
+      "file": "music/victory.mp3",
+      "loop": false,
+      "gain": 1
+    },
+    "defeat": {
+      "file": "music/defeat.mp3",
+      "loop": false,
+      "gain": 1
+    },
+    "ambience.day": {
+      "file": "music/ambience.day.mp3",
+      "loop": true,
+      "gain": 0.35,
+      "loopStart": 0.502971,
+      "loopEnd": 60.502971
+    },
+    "ambience.night": {
+      "file": "music/ambience.night.mp3",
+      "loop": true,
+      "gain": 0.35,
+      "loopStart": 0.502971,
+      "loopEnd": 60.502971
+    }
+  },
+  "sfx": {
+    "blade.swing": {
+      "files": [
+        "sfx/blade-swing-1.mp3",
+        "sfx/blade-swing-2.mp3"
+      ],
+      "gain": 1
+    },
+    "blade.hit": {
+      "files": [
+        "sfx/blade-hit-1.mp3",
+        "sfx/blade-hit-2.mp3",
+        "sfx/blade-hit-3.mp3"
+      ],
+      "gain": 1
+    },
+    "bite": {
+      "files": [
+        "sfx/bite-1.mp3",
+        "sfx/bite-2.mp3"
+      ],
+      "gain": 1
+    },
+    "club.hit": {
+      "files": [
+        "sfx/club-hit-1.mp3",
+        "sfx/club-hit-2.mp3"
+      ],
+      "gain": 1
+    },
+    "ram.hit": {
+      "files": [
+        "sfx/ram-hit-1.mp3",
+        "sfx/ram-hit-2.mp3"
+      ],
+      "gain": 1
+    },
+    "arrow.loose": {
+      "files": [
+        "sfx/arrow-loose-1.mp3",
+        "sfx/arrow-loose-2.mp3"
+      ],
+      "gain": 1
+    },
+    "arrow.hit": {
+      "files": [
+        "sfx/arrow-hit-1.mp3",
+        "sfx/arrow-hit-2.mp3",
+        "sfx/arrow-hit-3.mp3"
+      ],
+      "gain": 1
+    },
+    "bolt.loose": {
+      "files": [
+        "sfx/bolt-loose-1.mp3",
+        "sfx/bolt-loose-2.mp3"
+      ],
+      "gain": 1
+    },
+    "stone.launch": {
+      "files": [
+        "sfx/stone-launch-1.mp3"
+      ],
+      "gain": 1
+    },
+    "stone.impact": {
+      "files": [
+        "sfx/stone-impact-1.mp3",
+        "sfx/stone-impact-2.mp3"
+      ],
+      "gain": 1
+    },
+    "building.hit": {
+      "files": [
+        "sfx/building-hit-1.mp3",
+        "sfx/building-hit-2.mp3",
+        "sfx/building-hit-3.mp3"
+      ],
+      "gain": 1
+    },
+    "building.fall": {
+      "files": [
+        "sfx/building-fall-1.mp3"
+      ],
+      "gain": 1
+    },
+    "wall.hit": {
+      "files": [
+        "sfx/wall-hit-1.mp3",
+        "sfx/wall-hit-2.mp3"
+      ],
+      "gain": 1
+    },
+    "build": {
+      "files": [
+        "sfx/build-1.mp3"
+      ],
+      "gain": 1
+    },
+    "upgrade": {
+      "files": [
+        "sfx/upgrade-1.mp3"
+      ],
+      "gain": 1
+    },
+    "repair": {
+      "files": [
+        "sfx/repair-1.mp3"
+      ],
+      "gain": 1
+    },
+    "coin": {
+      "files": [
+        "sfx/coin-1.mp3",
+        "sfx/coin-2.mp3"
+      ],
+      "gain": 1
+    },
+    "night.horn": {
+      "files": [
+        "sfx/night-horn-1.mp3"
+      ],
+      "gain": 1
+    },
+    "dawn.bell": {
+      "files": [
+        "sfx/dawn-bell-1.mp3"
+      ],
+      "gain": 1
+    },
+    "king.fall": {
+      "files": [
+        "sfx/king-fall-1.mp3"
+      ],
+      "gain": 1
+    },
+    "king.return": {
+      "files": [
+        "sfx/king-return-1.mp3"
+      ],
+      "gain": 1
+    },
+    "ability": {
+      "files": [
+        "sfx/ability-1.mp3"
+      ],
+      "gain": 1
+    },
+    "enemy.die": {
+      "files": [
+        "sfx/enemy-die-1.mp3",
+        "sfx/enemy-die-2.mp3",
+        "sfx/enemy-die-3.mp3"
+      ],
+      "gain": 1
+    },
+    "ally.die": {
+      "files": [
+        "sfx/ally-die-1.mp3",
+        "sfx/ally-die-2.mp3"
+      ],
+      "gain": 1
+    },
+    "squad.order": {
+      "files": [
+        "sfx/squad-order-1.mp3",
+        "sfx/squad-order-2.mp3"
+      ],
+      "gain": 1
+    },
+    "ui.click": {
+      "files": [
+        "sfx/ui-click-1.mp3",
+        "sfx/ui-click-2.mp3"
+      ],
+      "gain": 1
+    },
+    "ui.deny": {
+      "files": [
+        "sfx/ui-deny-1.mp3"
+      ],
+      "gain": 1
+    },
+    "ui.open": {
+      "files": [
+        "sfx/ui-open-1.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.knight": {
+      "files": [
+        "sfx/strike-knight-1.mp3",
+        "sfx/strike-knight-2.mp3",
+        "sfx/strike-knight-3.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.spearman": {
+      "files": [
+        "sfx/strike-spearman-1.mp3",
+        "sfx/strike-spearman-2.mp3",
+        "sfx/strike-spearman-3.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.shieldbearer": {
+      "files": [
+        "sfx/strike-shieldbearer-1.mp3",
+        "sfx/strike-shieldbearer-2.mp3",
+        "sfx/strike-shieldbearer-3.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.infiltrator": {
+      "files": [
+        "sfx/strike-infiltrator-1.mp3",
+        "sfx/strike-infiltrator-2.mp3",
+        "sfx/strike-infiltrator-3.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.brute": {
+      "files": [
+        "sfx/strike-brute-1.mp3",
+        "sfx/strike-brute-2.mp3",
+        "sfx/strike-brute-3.mp3"
+      ],
+      "gain": 1
+    },
+    "shoot.bowman": {
+      "files": [
+        "sfx/shoot-bowman-1.mp3",
+        "sfx/shoot-bowman-2.mp3",
+        "sfx/shoot-bowman-3.mp3"
+      ],
+      "gain": 1
+    },
+    "shoot.crossbowman": {
+      "files": [
+        "sfx/shoot-crossbowman-1.mp3",
+        "sfx/shoot-crossbowman-2.mp3",
+        "sfx/shoot-crossbowman-3.mp3"
+      ],
+      "gain": 1
+    },
+    "shoot.kingbow": {
+      "files": [
+        "sfx/shoot-kingbow-1.mp3",
+        "sfx/shoot-kingbow-2.mp3",
+        "sfx/shoot-kingbow-3.mp3"
+      ],
+      "gain": 1
+    },
+    "shoot.mage": {
+      "files": [
+        "sfx/shoot-mage-1.mp3",
+        "sfx/shoot-mage-2.mp3",
+        "sfx/shoot-mage-3.mp3"
+      ],
+      "gain": 1
+    },
+    "magebolt.hit": {
+      "files": [
+        "sfx/magebolt-hit-1.mp3",
+        "sfx/magebolt-hit-2.mp3",
+        "sfx/magebolt-hit-3.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.cleric": {
+      "files": [
+        "sfx/strike-cleric-1.mp3",
+        "sfx/strike-cleric-2.mp3",
+        "sfx/strike-cleric-3.mp3"
+      ],
+      "gain": 1
+    },
+    "sheep": {
+      "files": [
+        "sfx/sheep-1.mp3",
+        "sfx/sheep-2.mp3",
+        "sfx/sheep-3.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.bat": {
+      "files": [
+        "sfx/strike-bat-1.mp3",
+        "sfx/strike-bat-2.mp3",
+        "sfx/strike-bat-3.mp3"
+      ],
+      "gain": 1
+    },
+    "bat.swarm": {
+      "files": [
+        "sfx/bat-swarm-1.mp3",
+        "sfx/bat-swarm-2.mp3"
+      ],
+      "gain": 1
+    },
+    "mage.lightning": {
+      "files": [
+        "sfx/mage-lightning-1.mp3",
+        "sfx/mage-lightning-2.mp3",
+        "sfx/mage-lightning-3.mp3"
+      ],
+      "gain": 1
+    },
+    "mage.fireball": {
+      "files": [
+        "sfx/mage-fireball-1.mp3",
+        "sfx/mage-fireball-2.mp3",
+        "sfx/mage-fireball-3.mp3"
+      ],
+      "gain": 1
+    },
+    "fireball.hit": {
+      "files": [
+        "sfx/fireball-hit-1.mp3",
+        "sfx/fireball-hit-2.mp3",
+        "sfx/fireball-hit-3.mp3"
+      ],
+      "gain": 1
+    },
+    "strike.berserker": {
+      "files": [
+        "sfx/strike-berserker-1.mp3",
+        "sfx/strike-berserker-2.mp3",
+        "sfx/strike-berserker-3.mp3"
+      ],
+      "gain": 1
+    },
+    "berserker.frenzy": {
+      "files": [
+        "sfx/berserker-frenzy-1.mp3",
+        "sfx/berserker-frenzy-2.mp3"
+      ],
+      "gain": 1
+    }
+  }
+}

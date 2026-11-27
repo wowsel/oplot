@@ -1,0 +1,1202 @@
+{
+ "content": "fbc2e343",
+ "battles": [
+  {
+   "land": "greenford",
+   "strategy": "sensible",
+   "seed": 1,
+   "won": true,
+   "score": 7395,
+   "nights": [
+    {
+     "hash": "1c3e872f",
+     "steps": 740
+    },
+    {
+     "hash": "f5f2e096",
+     "steps": 1062
+    },
+    {
+     "hash": "ee2c9928",
+     "steps": 1323
+    },
+    {
+     "hash": "f1cab934",
+     "steps": 2688
+    },
+    {
+     "hash": "f48f98f0",
+     "steps": 2148
+    },
+    {
+     "hash": "4c946a67",
+     "steps": 2276
+    },
+    {
+     "hash": "2e5843c2",
+     "steps": 1862
+    },
+    {
+     "hash": "63ba4650",
+     "steps": 1649
+    },
+    {
+     "hash": "8bd2ff4f",
+     "steps": 2266
+    },
+    {
+     "hash": "8a867a77",
+     "steps": 5457
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "sensible",
+   "seed": 2,
+   "won": true,
+   "score": 6972,
+   "nights": [
+    {
+     "hash": "2067a07d",
+     "steps": 752
+    },
+    {
+     "hash": "f01c2717",
+     "steps": 1449
+    },
+    {
+     "hash": "d7a26b06",
+     "steps": 1285
+    },
+    {
+     "hash": "64acba87",
+     "steps": 2094
+    },
+    {
+     "hash": "0611946d",
+     "steps": 2341
+    },
+    {
+     "hash": "fdc0e414",
+     "steps": 2142
+    },
+    {
+     "hash": "ec6ab136",
+     "steps": 2302
+    },
+    {
+     "hash": "2505b274",
+     "steps": 1679
+    },
+    {
+     "hash": "9a407da2",
+     "steps": 1987
+    },
+    {
+     "hash": "674742d5",
+     "steps": 6320
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "sensible",
+   "seed": 3,
+   "won": true,
+   "score": 7282,
+   "nights": [
+    {
+     "hash": "84919733",
+     "steps": 719
+    },
+    {
+     "hash": "662d2847",
+     "steps": 1451
+    },
+    {
+     "hash": "cbd3eaac",
+     "steps": 1343
+    },
+    {
+     "hash": "525e78ae",
+     "steps": 2677
+    },
+    {
+     "hash": "d514ca00",
+     "steps": 2226
+    },
+    {
+     "hash": "dea3aff5",
+     "steps": 2234
+    },
+    {
+     "hash": "d656acac",
+     "steps": 1743
+    },
+    {
+     "hash": "b588a650",
+     "steps": 1649
+    },
+    {
+     "hash": "cd2f64ec",
+     "steps": 2326
+    },
+    {
+     "hash": "290cfae2",
+     "steps": 4893
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "reckless",
+   "seed": 1,
+   "won": false,
+   "score": 3550,
+   "nights": [
+    {
+     "hash": "aae68fae",
+     "steps": 724
+    },
+    {
+     "hash": "85e0bbad",
+     "steps": 790
+    },
+    {
+     "hash": "1d10741b",
+     "steps": 1335
+    },
+    {
+     "hash": "53bd9813",
+     "steps": 3159
+    },
+    {
+     "hash": "fcf39f0d",
+     "steps": 3077
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "reckless",
+   "seed": 2,
+   "won": true,
+   "score": 6595,
+   "nights": [
+    {
+     "hash": "3c7c7b11",
+     "steps": 724
+    },
+    {
+     "hash": "3c30e2ee",
+     "steps": 910
+    },
+    {
+     "hash": "88523dfa",
+     "steps": 1434
+    },
+    {
+     "hash": "c6a336f8",
+     "steps": 2040
+    },
+    {
+     "hash": "c8cd28be",
+     "steps": 3065
+    },
+    {
+     "hash": "2c39d479",
+     "steps": 2208
+    },
+    {
+     "hash": "0c6b9cc3",
+     "steps": 2816
+    },
+    {
+     "hash": "e4c16a41",
+     "steps": 1756
+    },
+    {
+     "hash": "26e51b00",
+     "steps": 2067
+    },
+    {
+     "hash": "f0b07934",
+     "steps": 6481
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "reckless",
+   "seed": 3,
+   "won": true,
+   "score": 5628,
+   "nights": [
+    {
+     "hash": "f6335da9",
+     "steps": 974
+    },
+    {
+     "hash": "e15c7823",
+     "steps": 817
+    },
+    {
+     "hash": "d19c9163",
+     "steps": 1443
+    },
+    {
+     "hash": "d9a485e6",
+     "steps": 2087
+    },
+    {
+     "hash": "3b0f41c9",
+     "steps": 5476
+    },
+    {
+     "hash": "59042165",
+     "steps": 3433
+    },
+    {
+     "hash": "fbbb3265",
+     "steps": 2290
+    },
+    {
+     "hash": "cba30e61",
+     "steps": 2624
+    },
+    {
+     "hash": "adbd6c0d",
+     "steps": 2264
+    },
+    {
+     "hash": "30b589f0",
+     "steps": 4904
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "towers",
+   "seed": 1,
+   "won": false,
+   "score": 4870,
+   "nights": [
+    {
+     "hash": "4bfc1d45",
+     "steps": 618
+    },
+    {
+     "hash": "0bcf764b",
+     "steps": 1277
+    },
+    {
+     "hash": "21bbd7f0",
+     "steps": 1048
+    },
+    {
+     "hash": "5a01ae3f",
+     "steps": 1954
+    },
+    {
+     "hash": "afeb4fd7",
+     "steps": 1987
+    },
+    {
+     "hash": "d376a09a",
+     "steps": 2086
+    },
+    {
+     "hash": "d7ebba72",
+     "steps": 1611
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "towers",
+   "seed": 2,
+   "won": false,
+   "score": 5120,
+   "nights": [
+    {
+     "hash": "65cd2036",
+     "steps": 627
+    },
+    {
+     "hash": "4a845c0f",
+     "steps": 1174
+    },
+    {
+     "hash": "1a1e4edc",
+     "steps": 1048
+    },
+    {
+     "hash": "ba81a662",
+     "steps": 1794
+    },
+    {
+     "hash": "87075506",
+     "steps": 1968
+    },
+    {
+     "hash": "67296321",
+     "steps": 2036
+    },
+    {
+     "hash": "409f090c",
+     "steps": 1597
+    }
+   ]
+  },
+  {
+   "land": "greenford",
+   "strategy": "towers",
+   "seed": 3,
+   "won": false,
+   "score": 5020,
+   "nights": [
+    {
+     "hash": "62cf1bf2",
+     "steps": 637
+    },
+    {
+     "hash": "cf5913f8",
+     "steps": 1259
+    },
+    {
+     "hash": "b898824a",
+     "steps": 1048
+    },
+    {
+     "hash": "b62935b4",
+     "steps": 1834
+    },
+    {
+     "hash": "03018059",
+     "steps": 1945
+    },
+    {
+     "hash": "d76ff62d",
+     "steps": 2217
+    },
+    {
+     "hash": "c2029408",
+     "steps": 1578
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "sensible",
+   "seed": 1,
+   "won": false,
+   "score": 5549,
+   "nights": [
+    {
+     "hash": "98719913",
+     "steps": 1072
+    },
+    {
+     "hash": "a2fbdb6a",
+     "steps": 1778
+    },
+    {
+     "hash": "e4d2e6e5",
+     "steps": 1746
+    },
+    {
+     "hash": "673ecd77",
+     "steps": 3576
+    },
+    {
+     "hash": "af59f325",
+     "steps": 3806
+    },
+    {
+     "hash": "dc5cec72",
+     "steps": 3566
+    },
+    {
+     "hash": "01f0f563",
+     "steps": 4904
+    },
+    {
+     "hash": "718c8f88",
+     "steps": 3415
+    },
+    {
+     "hash": "b5ee69d6",
+     "steps": 4238
+    },
+    {
+     "hash": "568e2357",
+     "steps": 4440
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "sensible",
+   "seed": 2,
+   "won": true,
+   "score": 6228,
+   "nights": [
+    {
+     "hash": "280864c0",
+     "steps": 1066
+    },
+    {
+     "hash": "2eb8f432",
+     "steps": 1765
+    },
+    {
+     "hash": "9ce3e609",
+     "steps": 1740
+    },
+    {
+     "hash": "0f321e2c",
+     "steps": 4350
+    },
+    {
+     "hash": "4ffbb06f",
+     "steps": 3797
+    },
+    {
+     "hash": "ed0b3d51",
+     "steps": 3262
+    },
+    {
+     "hash": "7b5899a1",
+     "steps": 3771
+    },
+    {
+     "hash": "4bf3aa4d",
+     "steps": 3290
+    },
+    {
+     "hash": "a2256f1d",
+     "steps": 4729
+    },
+    {
+     "hash": "2bd2e278",
+     "steps": 5261
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "sensible",
+   "seed": 3,
+   "won": false,
+   "score": 5622,
+   "nights": [
+    {
+     "hash": "3149e44f",
+     "steps": 1057
+    },
+    {
+     "hash": "08f034ef",
+     "steps": 1783
+    },
+    {
+     "hash": "7ccb09b6",
+     "steps": 1777
+    },
+    {
+     "hash": "db81da2c",
+     "steps": 4554
+    },
+    {
+     "hash": "162dce9b",
+     "steps": 4025
+    },
+    {
+     "hash": "03c21c3d",
+     "steps": 3472
+    },
+    {
+     "hash": "cc32894b",
+     "steps": 4800
+    },
+    {
+     "hash": "cc4b2de6",
+     "steps": 3400
+    },
+    {
+     "hash": "81f87a30",
+     "steps": 4131
+    },
+    {
+     "hash": "e9fe5355",
+     "steps": 4978
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "reckless",
+   "seed": 1,
+   "won": false,
+   "score": 4151,
+   "nights": [
+    {
+     "hash": "2d4a19e0",
+     "steps": 1083
+    },
+    {
+     "hash": "3e16744f",
+     "steps": 1764
+    },
+    {
+     "hash": "ddfd29ae",
+     "steps": 1580
+    },
+    {
+     "hash": "f6898654",
+     "steps": 4055
+    },
+    {
+     "hash": "a8d9552a",
+     "steps": 4699
+    },
+    {
+     "hash": "54bf8c80",
+     "steps": 4120
+    },
+    {
+     "hash": "8b86a032",
+     "steps": 3718
+    },
+    {
+     "hash": "7cedbee3",
+     "steps": 4520
+    },
+    {
+     "hash": "00197c77",
+     "steps": 4185
+    },
+    {
+     "hash": "866e2ea5",
+     "steps": 5476
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "reckless",
+   "seed": 2,
+   "won": false,
+   "score": 5660,
+   "nights": [
+    {
+     "hash": "75c94c82",
+     "steps": 1056
+    },
+    {
+     "hash": "c7b497ea",
+     "steps": 1543
+    },
+    {
+     "hash": "9a70cd1c",
+     "steps": 1739
+    },
+    {
+     "hash": "1c8839af",
+     "steps": 3222
+    },
+    {
+     "hash": "25783d7a",
+     "steps": 2491
+    },
+    {
+     "hash": "24e26c07",
+     "steps": 3104
+    },
+    {
+     "hash": "1a252126",
+     "steps": 3214
+    },
+    {
+     "hash": "79e169ae",
+     "steps": 3479
+    },
+    {
+     "hash": "4373497d",
+     "steps": 3826
+    },
+    {
+     "hash": "18c23dc0",
+     "steps": 4771
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "reckless",
+   "seed": 3,
+   "won": false,
+   "score": 5500,
+   "nights": [
+    {
+     "hash": "5fc8657b",
+     "steps": 1186
+    },
+    {
+     "hash": "c7d57742",
+     "steps": 1862
+    },
+    {
+     "hash": "74a59992",
+     "steps": 1819
+    },
+    {
+     "hash": "686f0566",
+     "steps": 2777
+    },
+    {
+     "hash": "9b32cd5d",
+     "steps": 2306
+    },
+    {
+     "hash": "6102664b",
+     "steps": 2901
+    },
+    {
+     "hash": "8c6b5788",
+     "steps": 4618
+    },
+    {
+     "hash": "cfa23338",
+     "steps": 4385
+    },
+    {
+     "hash": "f9ab3acd",
+     "steps": 4084
+    },
+    {
+     "hash": "847af3b2",
+     "steps": 4746
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "towers",
+   "seed": 1,
+   "won": false,
+   "score": 5621,
+   "nights": [
+    {
+     "hash": "48ee1d19",
+     "steps": 930
+    },
+    {
+     "hash": "839b6b6e",
+     "steps": 2922
+    },
+    {
+     "hash": "c77bb01b",
+     "steps": 1429
+    },
+    {
+     "hash": "3b75d443",
+     "steps": 2117
+    },
+    {
+     "hash": "70e9af08",
+     "steps": 2621
+    },
+    {
+     "hash": "b685a078",
+     "steps": 2681
+    },
+    {
+     "hash": "0e5a2c56",
+     "steps": 3360
+    },
+    {
+     "hash": "0c2d9500",
+     "steps": 3661
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "towers",
+   "seed": 2,
+   "won": false,
+   "score": 5648,
+   "nights": [
+    {
+     "hash": "9d3312b2",
+     "steps": 932
+    },
+    {
+     "hash": "e7b0cb56",
+     "steps": 2896
+    },
+    {
+     "hash": "9208b129",
+     "steps": 1447
+    },
+    {
+     "hash": "54c29251",
+     "steps": 2028
+    },
+    {
+     "hash": "e6032b2c",
+     "steps": 2579
+    },
+    {
+     "hash": "2dec6b3d",
+     "steps": 2681
+    },
+    {
+     "hash": "51437f31",
+     "steps": 3378
+    },
+    {
+     "hash": "badb9103",
+     "steps": 3577
+    }
+   ]
+  },
+  {
+   "land": "stonepass",
+   "strategy": "towers",
+   "seed": 3,
+   "won": false,
+   "score": 5978,
+   "nights": [
+    {
+     "hash": "bebbeff1",
+     "steps": 897
+    },
+    {
+     "hash": "09cf4f18",
+     "steps": 2381
+    },
+    {
+     "hash": "9598cd57",
+     "steps": 1431
+    },
+    {
+     "hash": "ed6ffed6",
+     "steps": 2064
+    },
+    {
+     "hash": "906cf380",
+     "steps": 2609
+    },
+    {
+     "hash": "d0814a39",
+     "steps": 2684
+    },
+    {
+     "hash": "aefcf13a",
+     "steps": 3360
+    },
+    {
+     "hash": "5f4ac9f1",
+     "steps": 3577
+    }
+   ]
+  }
+ ],
+ "march": [
+  {
+   "land": "serpentine",
+   "strategy": "towers-mix",
+   "seed": 1,
+   "won": true,
+   "score": 9561,
+   "nights": [
+    {
+     "hash": "dc43a30e",
+     "steps": 1996
+    },
+    {
+     "hash": "27fe3e9b",
+     "steps": 1833
+    },
+    {
+     "hash": "70bd1fc1",
+     "steps": 3111
+    },
+    {
+     "hash": "3799aefa",
+     "steps": 3516
+    },
+    {
+     "hash": "bc426649",
+     "steps": 1815
+    },
+    {
+     "hash": "2bc7a861",
+     "steps": 4546
+    },
+    {
+     "hash": "10870b83",
+     "steps": 2175
+    },
+    {
+     "hash": "7930f657",
+     "steps": 2955
+    },
+    {
+     "hash": "3c445d73",
+     "steps": 3873
+    },
+    {
+     "hash": "67df9348",
+     "steps": 4109
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "towers-mix",
+   "seed": 2,
+   "won": true,
+   "score": 9554,
+   "nights": [
+    {
+     "hash": "83dcd866",
+     "steps": 1953
+    },
+    {
+     "hash": "8ce17f1c",
+     "steps": 1828
+    },
+    {
+     "hash": "30aaa0f5",
+     "steps": 2985
+    },
+    {
+     "hash": "58c124c5",
+     "steps": 3420
+    },
+    {
+     "hash": "453691bf",
+     "steps": 1881
+    },
+    {
+     "hash": "61fdb1fa",
+     "steps": 4502
+    },
+    {
+     "hash": "f690724c",
+     "steps": 2086
+    },
+    {
+     "hash": "98fa60c3",
+     "steps": 2955
+    },
+    {
+     "hash": "ed7054e2",
+     "steps": 3855
+    },
+    {
+     "hash": "0b7dff98",
+     "steps": 4171
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "towers-mix",
+   "seed": 3,
+   "won": true,
+   "score": 9507,
+   "nights": [
+    {
+     "hash": "52098ced",
+     "steps": 1941
+    },
+    {
+     "hash": "c46d5729",
+     "steps": 1840
+    },
+    {
+     "hash": "d80f231d",
+     "steps": 2937
+    },
+    {
+     "hash": "7998099d",
+     "steps": 3462
+    },
+    {
+     "hash": "16981f02",
+     "steps": 1812
+    },
+    {
+     "hash": "ae6852e0",
+     "steps": 4580
+    },
+    {
+     "hash": "4cd6e12b",
+     "steps": 2175
+    },
+    {
+     "hash": "01e4c215",
+     "steps": 2955
+    },
+    {
+     "hash": "6893c1ac",
+     "steps": 3885
+    },
+    {
+     "hash": "e55c5190",
+     "steps": 4080
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "troops",
+   "seed": 1,
+   "won": false,
+   "score": 4880,
+   "nights": [
+    {
+     "hash": "5bf13be3",
+     "steps": 1783
+    },
+    {
+     "hash": "82ba1618",
+     "steps": 1843
+    },
+    {
+     "hash": "280964b3",
+     "steps": 2701
+    },
+    {
+     "hash": "9e92e7e5",
+     "steps": 3138
+    },
+    {
+     "hash": "1caf7e5c",
+     "steps": 2516
+    },
+    {
+     "hash": "3a76ea73",
+     "steps": 3135
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "troops",
+   "seed": 2,
+   "won": false,
+   "score": 4762,
+   "nights": [
+    {
+     "hash": "44d08586",
+     "steps": 1802
+    },
+    {
+     "hash": "1e27bcca",
+     "steps": 1808
+    },
+    {
+     "hash": "a37fa4ff",
+     "steps": 2702
+    },
+    {
+     "hash": "cff68416",
+     "steps": 3034
+    },
+    {
+     "hash": "2b518f71",
+     "steps": 2724
+    },
+    {
+     "hash": "d5631844",
+     "steps": 2941
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "troops",
+   "seed": 3,
+   "won": false,
+   "score": 4723,
+   "nights": [
+    {
+     "hash": "45d5adc1",
+     "steps": 1782
+    },
+    {
+     "hash": "dc81b1ab",
+     "steps": 1892
+    },
+    {
+     "hash": "4b8d54d2",
+     "steps": 2666
+    },
+    {
+     "hash": "305e2e43",
+     "steps": 3111
+    },
+    {
+     "hash": "9e3e418c",
+     "steps": 2709
+    },
+    {
+     "hash": "ff374481",
+     "steps": 3042
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "sensible",
+   "seed": 1,
+   "won": true,
+   "score": 9619,
+   "nights": [
+    {
+     "hash": "2484284d",
+     "steps": 1783
+    },
+    {
+     "hash": "c18ce4fc",
+     "steps": 1845
+    },
+    {
+     "hash": "fa0ef697",
+     "steps": 2706
+    },
+    {
+     "hash": "9d10a58c",
+     "steps": 2509
+    },
+    {
+     "hash": "a43cddfe",
+     "steps": 1874
+    },
+    {
+     "hash": "1f70d029",
+     "steps": 4044
+    },
+    {
+     "hash": "a33fe418",
+     "steps": 2235
+    },
+    {
+     "hash": "fe31f5bd",
+     "steps": 3047
+    },
+    {
+     "hash": "3c71eb3a",
+     "steps": 3771
+    },
+    {
+     "hash": "9b30a2b7",
+     "steps": 4089
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "sensible",
+   "seed": 2,
+   "won": true,
+   "score": 9630,
+   "nights": [
+    {
+     "hash": "0d113c1f",
+     "steps": 1802
+    },
+    {
+     "hash": "9843c1ad",
+     "steps": 1896
+    },
+    {
+     "hash": "a92434b0",
+     "steps": 2756
+    },
+    {
+     "hash": "a4613ff4",
+     "steps": 2530
+    },
+    {
+     "hash": "080deae0",
+     "steps": 1876
+    },
+    {
+     "hash": "50a3e9bc",
+     "steps": 4053
+    },
+    {
+     "hash": "f97e9b22",
+     "steps": 2120
+    },
+    {
+     "hash": "14a6a60d",
+     "steps": 3059
+    },
+    {
+     "hash": "8890fffa",
+     "steps": 3724
+    },
+    {
+     "hash": "a32efdde",
+     "steps": 4022
+    }
+   ]
+  },
+  {
+   "land": "serpentine",
+   "strategy": "sensible",
+   "seed": 3,
+   "won": true,
+   "score": 9671,
+   "nights": [
+    {
+     "hash": "66e2918d",
+     "steps": 1782
+    },
+    {
+     "hash": "4ce0f643",
+     "steps": 1842
+    },
+    {
+     "hash": "77d101a3",
+     "steps": 2730
+    },
+    {
+     "hash": "b8a66cb5",
+     "steps": 2512
+    },
+    {
+     "hash": "07247154",
+     "steps": 1771
+    },
+    {
+     "hash": "ffd221ca",
+     "steps": 4073
+    },
+    {
+     "hash": "3cbc8c61",
+     "steps": 2204
+    },
+    {
+     "hash": "8dd6fdf9",
+     "steps": 3180
+    },
+    {
+     "hash": "a273e91d",
+     "steps": 3719
+    },
+    {
+     "hash": "905b983a",
+     "steps": 4043
+    }
+   ]
+  }
+ ]
+}

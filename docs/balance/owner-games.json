@@ -1,0 +1,424 @@
+{
+  "about": "Партии владельца, снятые с экранов итога. castle — доля здоровья замка к концу ночи (из held); buildingsLost — без стен; wallFell и yard — с его слов, null — не сказано. before — чего в сборке ещё не было: такая партия сыграна не на сегодняшних правилах.",
+  "games": [
+    {
+      "id": "owner-1",
+      "build": "до плана 13",
+      "land": "greenford",
+      "level": "normal",
+      "won": true,
+      "before": [
+        "plan-13",
+        "halved-gaps",
+        "early-call",
+        "squad-rows"
+      ],
+      "total": 9741,
+      "kingFalls": 9,
+      "nights": null,
+      "note": "Старая сборка, до плана 13. Известны только итог и падения короля; по ночам ничего."
+    },
+    {
+      "id": "owner-2",
+      "build": "e9eb25d",
+      "land": "greenford",
+      "level": "normal",
+      "won": true,
+      "before": [
+        "halved-gaps",
+        "early-call",
+        "squad-rows"
+      ],
+      "total": 9342,
+      "kingFalls": 6,
+      "nights": [
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 900,
+          "castle": 1,
+          "kingFalls": 1,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 692,
+          "castle": 0.992,
+          "kingFalls": 3,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 900,
+          "castle": 1,
+          "kingFalls": 1,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 850,
+          "castle": 1,
+          "kingFalls": 1,
+          "buildingsLost": 1,
+          "wallFell": null,
+          "yard": null
+        }
+      ],
+      "enemiesKilled": 405,
+      "goldEarned": 203,
+      "built": 14,
+      "upgraded": 13,
+      "note": "Сыграна до сокращения пауз вдвое, раннего вызова наката и рядов отрядов. total — сумма очков по ночам. Ночь 7: удержано 992 из 1000 за замок (99,2%). Потеряно одно здание, на ночи 10."
+    },
+    {
+      "id": "owner-3",
+      "build": "bc0c22b",
+      "land": "greenford",
+      "level": "normal",
+      "won": true,
+      "before": [],
+      "total": 9650,
+      "kingFalls": 3,
+      "nights": [
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 900,
+          "castle": 1,
+          "kingFalls": 1,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 900,
+          "castle": 1,
+          "kingFalls": 1,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 850,
+          "castle": 1,
+          "kingFalls": 1,
+          "buildingsLost": 1,
+          "wallFell": null,
+          "yard": null
+        }
+      ],
+      "enemiesKilled": 405,
+      "goldEarned": 190,
+      "built": 14,
+      "upgraded": 12,
+      "note": "Сыграна на сборке с короткими паузами, ранним зовом и рядами; до удешевления хозяйства и усиления ночей 4–9. Замок 100% каждую ночь. Потеряна шахта на ночи 10. Его слова: ночь 1 отлично; ночь 2 — минус один-два мародёра; ночь 3 оставить; ночь 4 очень легко, усложнить, особенно запад; ночь 5 сильно лёгкая, +30%; ночи 6–9 легко, король не участвовал; ночь 10 в самый раз."
+    },
+    {
+      "id": "owner-4",
+      "build": "5014457",
+      "land": "greenford",
+      "level": "normal",
+      "won": true,
+      "before": [],
+      "total": 9473,
+      "kingFalls": 4,
+      "nights": [
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 823,
+          "castle": 0.846,
+          "kingFalls": null,
+          "buildingsLost": null,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 800,
+          "castle": 1,
+          "kingFalls": null,
+          "buildingsLost": null,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 850,
+          "castle": 1,
+          "kingFalls": null,
+          "buildingsLost": null,
+          "wallFell": null,
+          "yard": null
+        }
+      ],
+      "enemiesKilled": 453,
+      "goldEarned": 274,
+      "built": 14,
+      "upgraded": 22,
+      "note": "Сыграна с телефона на сборке с дешёвым хозяйством, усиленными ночами 4–9 и вторым вожаком на ночи 10; понравилось. Штрафы: ночь 5 −100, ночь 7 −200, ночь 10 −150 — как они делятся между падениями короля и потерянными зданиями, экран не показывает (null); всего король пал 4 раза. Самая тяжёлая ночь — пятая: замок 85% в худший момент (по счёту ночи — 84,6% к утру). Его слова: рыцарям первого уровня убавить здоровья процентов на 20 — речь о щитоносцах."
+    },
+    {
+      "id": "owner-5",
+      "build": "b0d09ba",
+      "land": "greenford",
+      "level": "normal",
+      "won": true,
+      "before": [
+        "brute",
+        "chief-cut",
+        "enemies-up"
+      ],
+      "loadout": [
+        "loan",
+        "unbreakable",
+        "army",
+        "masons"
+      ],
+      "total": 9848,
+      "kingFalls": 1,
+      "nights": [
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 998,
+          "castle": 0.998,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 1000,
+          "castle": 1,
+          "kingFalls": 0,
+          "buildingsLost": 0,
+          "wallFell": null,
+          "yard": null
+        },
+        {
+          "score": 850,
+          "castle": 1,
+          "kingFalls": null,
+          "buildingsLost": null,
+          "wallFell": null,
+          "yard": null
+        }
+      ],
+      "enemiesKilled": 453,
+      "goldEarned": 292,
+      "built": 12,
+      "upgraded": 22,
+      "note": "Первая полная партия версии 2: Ссуда, Несокрушимый, Армия, Каменщики. Замок не ниже 99,8% каждую ночь, очки стоила только ночь 10 (−150; как штраф делится между падением короля и зданиями, экран не показывает — null; всего король пал 1 раз). Слова владельца: «довольно легко, но интересно»; «вожаки слишком сильные в конце… неплохо где-то на пятой ночи добавить тоже босса, но не такого сильного. Вожаков чуть-чуть подрезать, при этом чуть-чуть усилить всех остальных врагов»."
+    }
+  ]
+}

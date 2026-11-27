@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b2417" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2345301f'/%3E%3Cpath d='M6 26V12h4v3h3v-3h6v3h3v-3h4v14z' fill='%23ffcf4a' stroke='%231c120b' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <!-- With credentials: behind a password the browser would otherwise ask for this file without them. -->
+    <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Оплот</title>
+    <style>
+      /* What is seen before the game itself has come: the name and a word that it is on its way. */
+      html, body { margin: 0; height: 100%; background: #1b2417; }
+      #boot {
+        position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 14px; background: radial-gradient(ellipse at 50% 30%, #3a4a26, #1b2417 70%); color: #f8ebcd; text-align: center;
+        font-family: "Trebuchet MS", "Segoe UI", system-ui, Arial, sans-serif;
+      }
+      #boot b { font: 700 64px/1 Georgia, "Times New Roman", serif; color: #ffcf4a; letter-spacing: 0.04em; text-shadow: 0 3px 0 #7a5310, 0 10px 26px rgba(0, 0, 0, 0.7); }
+      #boot span { font-size: 18px; opacity: 0.9; }
+      #boot button { display: none; min-height: 48px; padding: 8px 22px; border-radius: 12px; border: 2px solid #7a5310; background: linear-gradient(#ffe489, #ffcf4a 45%, #dea126); color: #3a2408; font: 800 17px/1 inherit; }
+      #boot.is-late button { display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="boot" data-testid="boot">
+        <b>Оплот</b>
+        <span id="boot-note">Загрузка…</span>
+        <button type="button">Перезагрузить</button>
+      </div>
+    </div>
+    <noscript><p style="position:fixed;left:0;right:0;bottom:12%;text-align:center;color:#f8ebcd;font:16px sans-serif">Игре нужен JavaScript: включите его в настройках браузера.</p></noscript>
+    <script src="./boot.js"></script>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>

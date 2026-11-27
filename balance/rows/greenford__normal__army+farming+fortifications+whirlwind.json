@@ -1,0 +1,30 @@
+{
+ "commit": "038024d",
+ "seeds": 200,
+ "rows": {
+  "reckless+bakery+deepmine+infiltrators+knights+tartower": {
+   "games": 200,
+   "won": 0.94,
+   "kingFalls": 9.94,
+   "free": 1.785,
+   "firstCostly": 3,
+   "score": 7925.824468085107
+  },
+  "steady+bakery+deepmine+infiltrators+knights+tartower": {
+   "games": 200,
+   "won": 0.955,
+   "kingFalls": 11.35,
+   "free": 1.525,
+   "firstCostly": 2,
+   "score": 8026.2565445026175
+  },
+  "sensible+bakery+deepmine+infiltrators+knights+tartower": {
+   "games": 200,
+   "won": 1,
+   "kingFalls": 9.77,
+   "free": 1.875,
+   "firstCostly": 1,
+   "score": 8343.655
+  }
+ }
+}

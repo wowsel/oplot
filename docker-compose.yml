@@ -1,0 +1,69 @@
+# «Оплот» behind traefik. Nothing is published by this file: the container has no ports of its own
+# on the host, traefik reaches it over their common network and takes care of TLS.
+#
+#   OPLOT_HOST=oplot.example.org OPLOT_COMMIT=$(git rev-parse HEAD) docker compose up -d --build
+#
+# OPLOT_HOST            the name the game is served under (required)
+# OPLOT_CERTRESOLVER    the name of traefik's certificate resolver (default: le)
+# OPLOT_ENTRYPOINT      traefik's HTTPS entry point (default: websecure)
+# OPLOT_TRAEFIK_NETWORK the docker network traefik listens on (default: web)
+# OPLOT_MIDDLEWARES     traefik middlewares on the way in (default: auth@file — the basic auth
+#                       this VM's traefik defines in its dynamic/auth.yml)
+# OPLOT_COMMIT          the git commit being built: it goes into the game's code and into every
+#                       record of a battle (default: unknown)
+# OPLOT_REPLAYS_DIR     where the records of battles are written on this machine (default:
+#                       ~/oplot-replays; make it before the first start: mkdir -p ~/oplot-replays)
+name: oplot
+services:
+  oplot:
+    build:
+      context: .
+      args:
+        OPLOT_COMMIT: ${OPLOT_COMMIT:-unknown}
+    image: oplot:latest
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - traefik
+      - replays
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${OPLOT_TRAEFIK_NETWORK:-web}
+      - traefik.http.routers.oplot.rule=Host(`${OPLOT_HOST:?set OPLOT_HOST to the name the game is served under}`)
+      - traefik.http.routers.oplot.entrypoints=${OPLOT_ENTRYPOINT:-websecure}
+      - traefik.http.routers.oplot.tls=true
+      - traefik.http.routers.oplot.tls.certresolver=${OPLOT_CERTRESOLVER:-le}
+      # A password at the door, so that bots stay out: a middleware traefik already has.
+      - traefik.http.routers.oplot.middlewares=${OPLOT_MIDDLEWARES:-auth@file}
+      - traefik.http.services.oplot.loadbalancer.server.port=80
+
+  # The receiver of the records of battles. Nobody reaches it but the game's nginx, over a network of
+  # their own that leads nowhere else: no ports, no traefik labels, never on traefik's network (any
+  # container there would get past the password at the door). uid 0 of the container is, with
+  # rootless docker, the machine's own user: the files in the bind mount are that user's.
+  replays:
+    build: server
+    image: oplot-replays:latest
+    restart: unless-stopped
+    user: "0:0"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - replays
+    volumes:
+      - ${OPLOT_REPLAYS_DIR:-~/oplot-replays}:/data
+
+networks:
+  replays:
+    internal: true
+  traefik:
+    name: ${OPLOT_TRAEFIK_NETWORK:-web}
+    external: true

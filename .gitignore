@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-static/
+.env
+.env.*
+openrouter
+*.local
+.claude/
+e2e/logs/

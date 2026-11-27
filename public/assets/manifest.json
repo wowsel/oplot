@@ -1,0 +1,1677 @@
+{
+  "version": 1,
+  "cell": {
+    "w": 64,
+    "h": 48
+  },
+  "density": 2,
+  "ground": {
+    "file": "ground.png",
+    "w": 4096,
+    "h": 1632
+  },
+  "grounds": {
+    "greenford": {
+      "file": "ground.png",
+      "w": 4096,
+      "h": 1632
+    },
+    "serpentine": {
+      "file": "ground.serpentine.png",
+      "w": 4096,
+      "h": 1824
+    },
+    "stonepass": {
+      "file": "ground.stonepass.png",
+      "w": 4096,
+      "h": 1824
+    }
+  },
+  "sprites": {
+    "building.arrowtower": {
+      "file": "sprites/building.arrowtower.png",
+      "w": 103,
+      "h": 264,
+      "anchorX": 0.487,
+      "anchorY": 0.96,
+      "cellsWide": 0.8
+    },
+    "unit.king": {
+      "file": "sprites/unit.king.png",
+      "w": 111,
+      "h": 112,
+      "anchorX": 0.399,
+      "anchorY": 0.95,
+      "cellsWide": 0.87
+    },
+    "building.castle.1": {
+      "file": "sprites/building.castle.1.png",
+      "w": 309,
+      "h": 279,
+      "anchorX": 0.501,
+      "anchorY": 0.96,
+      "cellsWide": 2.41
+    },
+    "building.castle.2": {
+      "file": "sprites/building.castle.2.png",
+      "w": 305,
+      "h": 299,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 2.38
+    },
+    "building.castle.3": {
+      "file": "sprites/building.castle.3.png",
+      "w": 302,
+      "h": 313,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 2.36
+    },
+    "building.windmill": {
+      "file": "sprites/building.windmill.png",
+      "w": 135,
+      "h": 224,
+      "anchorX": 0.519,
+      "anchorY": 0.96,
+      "cellsWide": 1.05
+    },
+    "building.granary": {
+      "file": "sprites/building.granary.png",
+      "w": 154,
+      "h": 196,
+      "anchorX": 0.502,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.goldmine": {
+      "file": "sprites/building.goldmine.png",
+      "w": 175,
+      "h": 195,
+      "anchorX": 0.498,
+      "anchorY": 0.96,
+      "cellsWide": 1.37
+    },
+    "building.quarry": {
+      "file": "sprites/building.quarry.png",
+      "w": 154,
+      "h": 158,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.bakery": {
+      "file": "sprites/building.bakery.png",
+      "w": 146,
+      "h": 148,
+      "anchorX": 0.532,
+      "anchorY": 0.96,
+      "cellsWide": 1.14
+    },
+    "building.bakery.2": {
+      "file": "sprites/building.bakery.2.png",
+      "w": 194,
+      "h": 162,
+      "anchorX": 0.485,
+      "anchorY": 0.96,
+      "cellsWide": 1.52
+    },
+    "building.bakery.3": {
+      "file": "sprites/building.bakery.3.png",
+      "w": 186,
+      "h": 173,
+      "anchorX": 0.496,
+      "anchorY": 0.96,
+      "cellsWide": 1.45
+    },
+    "building.deepmine": {
+      "file": "sprites/building.deepmine.png",
+      "w": 130,
+      "h": 208,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.02
+    },
+    "building.deepmine.2": {
+      "file": "sprites/building.deepmine.2.png",
+      "w": 110,
+      "h": 248,
+      "anchorX": 0.423,
+      "anchorY": 0.96,
+      "cellsWide": 0.86
+    },
+    "building.deepmine.3": {
+      "file": "sprites/building.deepmine.3.png",
+      "w": 135,
+      "h": 258,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.05
+    },
+    "perk.banner": {
+      "file": "sprites/perk.banner.png",
+      "w": 181,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.41
+    },
+    "perk.loan": {
+      "file": "sprites/perk.loan.png",
+      "w": 256,
+      "h": 245,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "perk.trophies": {
+      "file": "sprites/perk.trophies.png",
+      "w": 241,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.88
+    },
+    "perk.farming": {
+      "file": "sprites/perk.farming.png",
+      "w": 243,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.9
+    },
+    "perk.insurance": {
+      "file": "sprites/perk.insurance.png",
+      "w": 192,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.5
+    },
+    "perk.royalBow": {
+      "file": "sprites/perk.royalBow.png",
+      "w": 249,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.95
+    },
+    "perk.whirlwind": {
+      "file": "sprites/perk.whirlwind.png",
+      "w": 202,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.58
+    },
+    "perk.unbreakable": {
+      "file": "sprites/perk.unbreakable.png",
+      "w": 240,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.88
+    },
+    "perk.reserve": {
+      "file": "sprites/perk.reserve.png",
+      "w": 222,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.73
+    },
+    "perk.lastStand": {
+      "file": "sprites/perk.lastStand.png",
+      "w": 230,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.8
+    },
+    "perk.army": {
+      "file": "sprites/perk.army.png",
+      "w": 241,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.88
+    },
+    "perk.masons": {
+      "file": "sprites/perk.masons.png",
+      "w": 217,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.7
+    },
+    "perk.stakes": {
+      "file": "sprites/perk.stakes.png",
+      "w": 256,
+      "h": 231,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "perk.fortifications": {
+      "file": "sprites/perk.fortifications.png",
+      "w": 256,
+      "h": 241,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "perk.order": {
+      "file": "sprites/perk.order.png",
+      "w": 215,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.68
+    },
+    "group.economy": {
+      "file": "sprites/group.economy.png",
+      "w": 214,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.67
+    },
+    "group.king": {
+      "file": "sprites/group.king.png",
+      "w": 227,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.77
+    },
+    "group.army": {
+      "file": "sprites/group.army.png",
+      "w": 213,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.66
+    },
+    "group.fort": {
+      "file": "sprites/group.fort.png",
+      "w": 151,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.18
+    },
+    "mark.poison": {
+      "file": "sprites/mark.poison.png",
+      "w": 64,
+      "h": 62,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.5
+    },
+    "mark.bleed": {
+      "file": "sprites/mark.bleed.png",
+      "w": 54,
+      "h": 64,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.42
+    },
+    "mark.slow": {
+      "file": "sprites/mark.slow.png",
+      "w": 39,
+      "h": 64,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.3
+    },
+    "mark.stun": {
+      "file": "sprites/mark.stun.png",
+      "w": 64,
+      "h": 37,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.5
+    },
+    "mark.heal": {
+      "file": "sprites/mark.heal.png",
+      "w": 62,
+      "h": 64,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.48
+    },
+    "mark.sheep": {
+      "file": "sprites/mark.sheep.png",
+      "w": 63,
+      "h": 64,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.49
+    },
+    "mark.burn": {
+      "file": "sprites/mark.burn.png",
+      "w": 44,
+      "h": 64,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.34
+    },
+    "mutation.horde": {
+      "file": "sprites/mutation.horde.png",
+      "w": 256,
+      "h": 242,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "mutation.hardened": {
+      "file": "sprites/mutation.hardened.png",
+      "w": 256,
+      "h": 254,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "mutation.swift": {
+      "file": "sprites/mutation.swift.png",
+      "w": 256,
+      "h": 202,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "mutation.poverty": {
+      "file": "sprites/mutation.poverty.png",
+      "w": 256,
+      "h": 219,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "mutation.fragileKing": {
+      "file": "sprites/mutation.fragileKing.png",
+      "w": 256,
+      "h": 244,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "mutation.allSides": {
+      "file": "sprites/mutation.allSides.png",
+      "w": 249,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.95
+    },
+    "mutation.costOfError": {
+      "file": "sprites/mutation.costOfError.png",
+      "w": 245,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.91
+    },
+    "mutation.hourglass": {
+      "file": "sprites/mutation.hourglass.png",
+      "w": 148,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.16
+    },
+    "mutation.packLeaders": {
+      "file": "sprites/mutation.packLeaders.png",
+      "w": 235,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.84
+    },
+    "fx.magebolt": {
+      "file": "sprites/fx.magebolt.png",
+      "w": 64,
+      "h": 31,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.5
+    },
+    "fx.heal": {
+      "file": "sprites/fx.heal.png",
+      "w": 38,
+      "h": 96,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.3
+    },
+    "fx.mageburst": {
+      "file": "sprites/fx.mageburst.png",
+      "w": 251,
+      "h": 256,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1.96
+    },
+    "fx.fireball": {
+      "file": "sprites/fx.fireball.png",
+      "w": 64,
+      "h": 36,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.5
+    },
+    "fx.fireburst": {
+      "file": "sprites/fx.fireburst.png",
+      "w": 94,
+      "h": 96,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.73
+    },
+    "building.bowmen": {
+      "file": "sprites/building.bowmen.png",
+      "w": 157,
+      "h": 191,
+      "anchorX": 0.502,
+      "anchorY": 0.96,
+      "cellsWide": 1.23
+    },
+    "building.crossbowmen": {
+      "file": "sprites/building.crossbowmen.png",
+      "w": 117,
+      "h": 200,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 0.91
+    },
+    "building.spearmen": {
+      "file": "sprites/building.spearmen.png",
+      "w": 162,
+      "h": 129,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.27
+    },
+    "building.shieldbearers": {
+      "file": "sprites/building.shieldbearers.png",
+      "w": 154,
+      "h": 173,
+      "anchorX": 0.501,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.infiltrators": {
+      "file": "sprites/building.infiltrators.png",
+      "w": 157,
+      "h": 224,
+      "anchorX": 0.498,
+      "anchorY": 0.96,
+      "cellsWide": 1.23
+    },
+    "building.infiltrators.2": {
+      "file": "sprites/building.infiltrators.2.png",
+      "w": 157,
+      "h": 245,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.23
+    },
+    "building.infiltrators.3": {
+      "file": "sprites/building.infiltrators.3.png",
+      "w": 157,
+      "h": 240,
+      "anchorX": 0.504,
+      "anchorY": 0.96,
+      "cellsWide": 1.23
+    },
+    "building.knights": {
+      "file": "sprites/building.knights.png",
+      "w": 161,
+      "h": 211,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.26
+    },
+    "building.knights.2": {
+      "file": "sprites/building.knights.2.png",
+      "w": 163,
+      "h": 226,
+      "anchorX": 0.501,
+      "anchorY": 0.96,
+      "cellsWide": 1.27
+    },
+    "building.knights.3": {
+      "file": "sprites/building.knights.3.png",
+      "w": 176,
+      "h": 224,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.38
+    },
+    "fx.tar.glob": {
+      "file": "sprites/fx.tar.glob.png",
+      "w": 48,
+      "h": 43,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.38
+    },
+    "fx.tar.glob.spin": {
+      "file": "sprites/fx.tar.glob.spin.png",
+      "w": 192,
+      "h": 44,
+      "anchorX": 0.517,
+      "anchorY": 0.476,
+      "cellsWide": 0.38,
+      "frames": 4,
+      "frameW": 48,
+      "fps": 10
+    },
+    "fx.tar.splash": {
+      "file": "sprites/fx.tar.splash.png",
+      "w": 576,
+      "h": 58,
+      "anchorX": 0.502,
+      "anchorY": 0.947,
+      "cellsWide": 0.75,
+      "frames": 6,
+      "frameW": 96,
+      "fps": 14
+    },
+    "fx.tar.puddle": {
+      "file": "sprites/fx.tar.puddle.png",
+      "w": 128,
+      "h": 60,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1
+    },
+    "fx.tar.puddle.2": {
+      "file": "sprites/fx.tar.puddle.2.png",
+      "w": 128,
+      "h": 65,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1
+    },
+    "fx.tar.flame": {
+      "file": "sprites/fx.tar.flame.png",
+      "w": 160,
+      "h": 35,
+      "anchorX": 0.49,
+      "anchorY": 0.826,
+      "cellsWide": 0.31,
+      "frames": 4,
+      "frameW": 40,
+      "fps": 10
+    },
+    "fx.tar.glob.cold": {
+      "file": "sprites/fx.tar.glob.cold.png",
+      "w": 48,
+      "h": 39,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.38
+    },
+    "fx.tar.splash.cold": {
+      "file": "sprites/fx.tar.splash.cold.png",
+      "w": 576,
+      "h": 69,
+      "anchorX": 0.475,
+      "anchorY": 0.997,
+      "cellsWide": 0.75,
+      "frames": 6,
+      "frameW": 96,
+      "fps": 14
+    },
+    "fx.tar.puddle.cold": {
+      "file": "sprites/fx.tar.puddle.cold.png",
+      "w": 128,
+      "h": 60,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1
+    },
+    "fx.tar.puddle.cold.2": {
+      "file": "sprites/fx.tar.puddle.cold.2.png",
+      "w": 128,
+      "h": 65,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 1
+    },
+    "fx.firestone": {
+      "file": "sprites/fx.firestone.png",
+      "w": 56,
+      "h": 41,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.44
+    },
+    "fx.firestone.spin": {
+      "file": "sprites/fx.firestone.spin.png",
+      "w": 224,
+      "h": 39,
+      "anchorX": 0.589,
+      "anchorY": 0.489,
+      "cellsWide": 0.44,
+      "frames": 4,
+      "frameW": 56,
+      "fps": 10
+    },
+    "fx.firestone.burst": {
+      "file": "sprites/fx.firestone.burst.png",
+      "w": 768,
+      "h": 111,
+      "anchorX": 0.491,
+      "anchorY": 0.998,
+      "cellsWide": 1,
+      "frames": 6,
+      "frameW": 128,
+      "fps": 14
+    },
+    "fx.ignite": {
+      "file": "sprites/fx.ignite.png",
+      "w": 294,
+      "h": 64,
+      "anchorX": 0.503,
+      "anchorY": 0.998,
+      "cellsWide": 0.38,
+      "frames": 6,
+      "frameW": 49,
+      "fps": 14
+    },
+    "fx.burn.body": {
+      "file": "sprites/fx.burn.body.png",
+      "w": 128,
+      "h": 64,
+      "anchorX": 0.491,
+      "anchorY": 0.998,
+      "cellsWide": 0.25,
+      "frames": 4,
+      "frameW": 32,
+      "fps": 10
+    },
+    "building.berserkers": {
+      "file": "sprites/building.berserkers.png",
+      "w": 168,
+      "h": 170,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.31
+    },
+    "building.berserkers.2": {
+      "file": "sprites/building.berserkers.2.png",
+      "w": 166,
+      "h": 175,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.3
+    },
+    "building.berserkers.3": {
+      "file": "sprites/building.berserkers.3.png",
+      "w": 182,
+      "h": 200,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.42
+    },
+    "building.mages": {
+      "file": "sprites/building.mages.png",
+      "w": 100,
+      "h": 264,
+      "anchorX": 0.467,
+      "anchorY": 0.96,
+      "cellsWide": 0.78
+    },
+    "building.mages.2": {
+      "file": "sprites/building.mages.2.png",
+      "w": 120,
+      "h": 280,
+      "anchorX": 0.483,
+      "anchorY": 0.96,
+      "cellsWide": 0.94
+    },
+    "building.mages.3": {
+      "file": "sprites/building.mages.3.png",
+      "w": 155,
+      "h": 296,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.21
+    },
+    "building.clerics": {
+      "file": "sprites/building.clerics.png",
+      "w": 95,
+      "h": 264,
+      "anchorX": 0.483,
+      "anchorY": 0.96,
+      "cellsWide": 0.74
+    },
+    "building.clerics.2": {
+      "file": "sprites/building.clerics.2.png",
+      "w": 119,
+      "h": 280,
+      "anchorX": 0.494,
+      "anchorY": 0.96,
+      "cellsWide": 0.93
+    },
+    "building.clerics.3": {
+      "file": "sprites/building.clerics.3.png",
+      "w": 120,
+      "h": 296,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 0.94
+    },
+    "building.catapult": {
+      "file": "sprites/building.catapult.png",
+      "w": 136,
+      "h": 224,
+      "anchorX": 0.428,
+      "anchorY": 0.96,
+      "cellsWide": 1.06
+    },
+    "building.tartower": {
+      "file": "sprites/building.tartower.png",
+      "w": 136,
+      "h": 208,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.06
+    },
+    "building.tartower.2": {
+      "file": "sprites/building.tartower.2.png",
+      "w": 154,
+      "h": 231,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.tartower.3": {
+      "file": "sprites/building.tartower.3.png",
+      "w": 180,
+      "h": 243,
+      "anchorX": 0.501,
+      "anchorY": 0.96,
+      "cellsWide": 1.41
+    },
+    "building.wall.h": {
+      "file": "sprites/building.wall.h.png",
+      "w": 448,
+      "h": 171,
+      "anchorX": 0.466,
+      "anchorY": 0.96,
+      "cellsWide": 3.5
+    },
+    "building.wall.v": {
+      "file": "sprites/building.wall.v.png",
+      "w": 130,
+      "h": 392,
+      "anchorX": 0.466,
+      "anchorY": 0.96,
+      "cellsWide": 1.02
+    },
+    "building.ruin": {
+      "file": "sprites/building.ruin.png",
+      "w": 171,
+      "h": 140,
+      "anchorX": 0.511,
+      "anchorY": 0.96,
+      "cellsWide": 1.34
+    },
+    "building.spot": {
+      "file": "sprites/building.spot.png",
+      "w": 128,
+      "h": 62,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1
+    },
+    "unit.bowman": {
+      "file": "sprites/unit.bowman.png",
+      "w": 70,
+      "h": 100,
+      "anchorX": 0.456,
+      "anchorY": 0.95,
+      "cellsWide": 0.55
+    },
+    "unit.crossbowman": {
+      "file": "sprites/unit.crossbowman.png",
+      "w": 91,
+      "h": 92,
+      "anchorX": 0.349,
+      "anchorY": 0.95,
+      "cellsWide": 0.71
+    },
+    "unit.spearman": {
+      "file": "sprites/unit.spearman.png",
+      "w": 65,
+      "h": 108,
+      "anchorX": 0.439,
+      "anchorY": 0.95,
+      "cellsWide": 0.51
+    },
+    "unit.shieldbearer": {
+      "file": "sprites/unit.shieldbearer.png",
+      "w": 84,
+      "h": 104,
+      "anchorX": 0.512,
+      "anchorY": 0.95,
+      "cellsWide": 0.66
+    },
+    "unit.kingbow": {
+      "file": "sprites/unit.kingbow.png",
+      "w": 116,
+      "h": 120,
+      "anchorX": 0.376,
+      "anchorY": 0.95,
+      "cellsWide": 0.91
+    },
+    "unit.infiltrator": {
+      "file": "sprites/unit.infiltrator.png",
+      "w": 94,
+      "h": 92,
+      "anchorX": 0.425,
+      "anchorY": 0.95,
+      "cellsWide": 0.73
+    },
+    "unit.knight": {
+      "file": "sprites/unit.knight.png",
+      "w": 106,
+      "h": 144,
+      "anchorX": 0.342,
+      "anchorY": 0.95,
+      "cellsWide": 0.83
+    },
+    "unit.mage": {
+      "file": "sprites/unit.mage.png",
+      "w": 88,
+      "h": 108,
+      "anchorX": 0.378,
+      "anchorY": 0.95,
+      "cellsWide": 0.69
+    },
+    "unit.cleric": {
+      "file": "sprites/unit.cleric.png",
+      "w": 70,
+      "h": 108,
+      "anchorX": 0.391,
+      "anchorY": 0.95,
+      "cellsWide": 0.55
+    },
+    "unit.berserker": {
+      "file": "sprites/unit.berserker.png",
+      "w": 96,
+      "h": 112,
+      "anchorX": 0.384,
+      "anchorY": 0.95,
+      "cellsWide": 0.75
+    },
+    "unit.sheep": {
+      "file": "sprites/unit.sheep.png",
+      "w": 97,
+      "h": 80,
+      "anchorX": 0.488,
+      "anchorY": 0.95,
+      "cellsWide": 0.76
+    },
+    "unit.marauder": {
+      "file": "sprites/unit.marauder.png",
+      "w": 101,
+      "h": 108,
+      "anchorX": 0.439,
+      "anchorY": 0.95,
+      "cellsWide": 0.79
+    },
+    "unit.hound": {
+      "file": "sprites/unit.hound.png",
+      "w": 110,
+      "h": 68,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.86
+    },
+    "unit.bat": {
+      "file": "sprites/unit.bat.png",
+      "w": 115,
+      "h": 64,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.9
+    },
+    "unit.armored": {
+      "file": "sprites/unit.armored.png",
+      "w": 99,
+      "h": 108,
+      "anchorX": 0.361,
+      "anchorY": 0.95,
+      "cellsWide": 0.77
+    },
+    "unit.ram": {
+      "file": "sprites/unit.ram.png",
+      "w": 159,
+      "h": 104,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.24
+    },
+    "unit.brute": {
+      "file": "sprites/unit.brute.png",
+      "w": 118,
+      "h": 136,
+      "anchorX": 0.408,
+      "anchorY": 0.95,
+      "cellsWide": 0.92
+    },
+    "unit.chief": {
+      "file": "sprites/unit.chief.png",
+      "w": 144,
+      "h": 168,
+      "anchorX": 0.441,
+      "anchorY": 0.95,
+      "cellsWide": 1.13
+    },
+    "building.arrowtower.2": {
+      "file": "sprites/building.arrowtower.2.png",
+      "w": 115,
+      "h": 280,
+      "anchorX": 0.506,
+      "anchorY": 0.96,
+      "cellsWide": 0.9
+    },
+    "building.arrowtower.3": {
+      "file": "sprites/building.arrowtower.3.png",
+      "w": 135,
+      "h": 296,
+      "anchorX": 0.493,
+      "anchorY": 0.96,
+      "cellsWide": 1.05
+    },
+    "building.catapult.2": {
+      "file": "sprites/building.catapult.2.png",
+      "w": 153,
+      "h": 248,
+      "anchorX": 0.432,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.catapult.3": {
+      "file": "sprites/building.catapult.3.png",
+      "w": 165,
+      "h": 272,
+      "anchorX": 0.456,
+      "anchorY": 0.96,
+      "cellsWide": 1.29
+    },
+    "building.bowmen.2": {
+      "file": "sprites/building.bowmen.2.png",
+      "w": 189,
+      "h": 248,
+      "anchorX": 0.509,
+      "anchorY": 0.96,
+      "cellsWide": 1.48
+    },
+    "building.bowmen.3": {
+      "file": "sprites/building.bowmen.3.png",
+      "w": 179,
+      "h": 249,
+      "anchorX": 0.438,
+      "anchorY": 0.96,
+      "cellsWide": 1.4
+    },
+    "building.crossbowmen.2": {
+      "file": "sprites/building.crossbowmen.2.png",
+      "w": 154,
+      "h": 201,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.crossbowmen.3": {
+      "file": "sprites/building.crossbowmen.3.png",
+      "w": 154,
+      "h": 207,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.spearmen.2": {
+      "file": "sprites/building.spearmen.2.png",
+      "w": 159,
+      "h": 140,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.24
+    },
+    "building.spearmen.3": {
+      "file": "sprites/building.spearmen.3.png",
+      "w": 156,
+      "h": 160,
+      "anchorX": 0.502,
+      "anchorY": 0.96,
+      "cellsWide": 1.22
+    },
+    "building.shieldbearers.2": {
+      "file": "sprites/building.shieldbearers.2.png",
+      "w": 154,
+      "h": 206,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.shieldbearers.3": {
+      "file": "sprites/building.shieldbearers.3.png",
+      "w": 155,
+      "h": 211,
+      "anchorX": 0.502,
+      "anchorY": 0.96,
+      "cellsWide": 1.21
+    },
+    "unit.king.walk": {
+      "file": "sprites/unit.king.walk.png",
+      "w": 2100,
+      "h": 116,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.17,
+      "frames": 14,
+      "frameW": 150,
+      "fps": 12
+    },
+    "unit.bowman.walk": {
+      "file": "sprites/unit.bowman.walk.png",
+      "w": 1116,
+      "h": 106,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.73,
+      "frames": 12,
+      "frameW": 93,
+      "fps": 12
+    },
+    "unit.crossbowman.walk": {
+      "file": "sprites/unit.crossbowman.walk.png",
+      "w": 1833,
+      "h": 97,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.1,
+      "frames": 13,
+      "frameW": 141,
+      "fps": 12
+    },
+    "unit.spearman.walk": {
+      "file": "sprites/unit.spearman.walk.png",
+      "w": 1131,
+      "h": 111,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.68,
+      "frames": 13,
+      "frameW": 87,
+      "fps": 12
+    },
+    "unit.shieldbearer.walk": {
+      "file": "sprites/unit.shieldbearer.walk.png",
+      "w": 744,
+      "h": 106,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.73,
+      "frames": 8,
+      "frameW": 93,
+      "fps": 10
+    },
+    "unit.kingbow.walk": {
+      "file": "sprites/unit.kingbow.walk.png",
+      "w": 1944,
+      "h": 135,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.27,
+      "frames": 12,
+      "frameW": 162,
+      "fps": 12
+    },
+    "unit.infiltrator.walk": {
+      "file": "sprites/unit.infiltrator.walk.png",
+      "w": 1582,
+      "h": 102,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.88,
+      "frames": 14,
+      "frameW": 113,
+      "fps": 12
+    },
+    "unit.knight.walk": {
+      "file": "sprites/unit.knight.walk.png",
+      "w": 2184,
+      "h": 147,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.31,
+      "frames": 13,
+      "frameW": 168,
+      "fps": 12
+    },
+    "unit.mage.walk": {
+      "file": "sprites/unit.mage.walk.png",
+      "w": 1568,
+      "h": 115,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.88,
+      "frames": 14,
+      "frameW": 112,
+      "fps": 12
+    },
+    "unit.cleric.walk": {
+      "file": "sprites/unit.cleric.walk.png",
+      "w": 1261,
+      "h": 116,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.76,
+      "frames": 13,
+      "frameW": 97,
+      "fps": 12
+    },
+    "unit.berserker.walk": {
+      "file": "sprites/unit.berserker.walk.png",
+      "w": 2025,
+      "h": 117,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.05,
+      "frames": 15,
+      "frameW": 135,
+      "fps": 12
+    },
+    "unit.sheep.walk": {
+      "file": "sprites/unit.sheep.walk.png",
+      "w": 1717,
+      "h": 84,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.79,
+      "frames": 17,
+      "frameW": 101,
+      "fps": 12
+    },
+    "unit.marauder.walk": {
+      "file": "sprites/unit.marauder.walk.png",
+      "w": 1677,
+      "h": 111,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.01,
+      "frames": 13,
+      "frameW": 129,
+      "fps": 12
+    },
+    "unit.hound.walk": {
+      "file": "sprites/unit.hound.walk.png",
+      "w": 2322,
+      "h": 78,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.01,
+      "frames": 18,
+      "frameW": 129,
+      "fps": 12
+    },
+    "unit.bat.walk": {
+      "file": "sprites/unit.bat.walk.png",
+      "w": 1458,
+      "h": 134,
+      "anchorX": 0.5,
+      "anchorY": 0.58,
+      "cellsWide": 1.27,
+      "frames": 9,
+      "frameW": 162,
+      "fps": 12
+    },
+    "unit.armored.walk": {
+      "file": "sprites/unit.armored.walk.png",
+      "w": 2336,
+      "h": 114,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.14,
+      "frames": 16,
+      "frameW": 146,
+      "fps": 12
+    },
+    "unit.ram.walk": {
+      "file": "sprites/unit.ram.walk.png",
+      "w": 2912,
+      "h": 113,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.42,
+      "frames": 16,
+      "frameW": 182,
+      "fps": 12
+    },
+    "unit.brute.walk": {
+      "file": "sprites/unit.brute.walk.png",
+      "w": 2385,
+      "h": 142,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.24,
+      "frames": 15,
+      "frameW": 159,
+      "fps": 12
+    },
+    "unit.chief.walk": {
+      "file": "sprites/unit.chief.walk.png",
+      "w": 3258,
+      "h": 171,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.41,
+      "frames": 18,
+      "frameW": 181,
+      "fps": 12
+    },
+    "unit.king.strike": {
+      "file": "sprites/unit.king.strike.png",
+      "w": 3296,
+      "h": 194,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 3.22,
+      "frames": 8,
+      "frameW": 412,
+      "fps": 16,
+      "hitFrame": 4
+    },
+    "unit.bowman.shoot": {
+      "file": "sprites/unit.bowman.shoot.png",
+      "w": 3201,
+      "h": 112,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.27,
+      "frames": 11,
+      "frameW": 291,
+      "fps": 15.71,
+      "releaseFrame": 10
+    },
+    "unit.crossbowman.shoot": {
+      "file": "sprites/unit.crossbowman.shoot.png",
+      "w": 3311,
+      "h": 101,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.35,
+      "frames": 11,
+      "frameW": 301,
+      "fps": 15.71,
+      "releaseFrame": 6
+    },
+    "unit.spearman.strike": {
+      "file": "sprites/unit.spearman.strike.png",
+      "w": 2086,
+      "h": 115,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.33,
+      "frames": 7,
+      "frameW": 298,
+      "fps": 16,
+      "hitFrame": 3
+    },
+    "unit.shieldbearer.strike": {
+      "file": "sprites/unit.shieldbearer.strike.png",
+      "w": 1969,
+      "h": 126,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.4,
+      "frames": 11,
+      "frameW": 179,
+      "fps": 15.71,
+      "hitFrame": 5
+    },
+    "unit.kingbow.shoot": {
+      "file": "sprites/unit.kingbow.shoot.png",
+      "w": 2321,
+      "h": 129,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.65,
+      "frames": 11,
+      "frameW": 211,
+      "fps": 15.71,
+      "releaseFrame": 7
+    },
+    "unit.infiltrator.strike": {
+      "file": "sprites/unit.infiltrator.strike.png",
+      "w": 2431,
+      "h": 112,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.73,
+      "frames": 11,
+      "frameW": 221,
+      "fps": 15.71,
+      "hitFrame": 5
+    },
+    "unit.knight.strike": {
+      "file": "sprites/unit.knight.strike.png",
+      "w": 3289,
+      "h": 192,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.34,
+      "frames": 11,
+      "frameW": 299,
+      "fps": 15.71,
+      "hitFrame": 7
+    },
+    "unit.mage.shoot": {
+      "file": "sprites/unit.mage.shoot.png",
+      "w": 3091,
+      "h": 130,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.2,
+      "frames": 11,
+      "frameW": 281,
+      "fps": 15.71,
+      "releaseFrame": 6
+    },
+    "unit.cleric.strike": {
+      "file": "sprites/unit.cleric.strike.png",
+      "w": 990,
+      "h": 121,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 0.7,
+      "frames": 11,
+      "frameW": 90,
+      "fps": 15.71,
+      "hitFrame": 5
+    },
+    "unit.berserker.strike": {
+      "file": "sprites/unit.berserker.strike.png",
+      "w": 3025,
+      "h": 149,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.15,
+      "frames": 11,
+      "frameW": 275,
+      "fps": 15.71,
+      "hitFrame": 6
+    },
+    "unit.marauder.strike": {
+      "file": "sprites/unit.marauder.strike.png",
+      "w": 1304,
+      "h": 144,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.27,
+      "frames": 8,
+      "frameW": 163,
+      "fps": 16,
+      "hitFrame": 4
+    },
+    "unit.hound.strike": {
+      "file": "sprites/unit.hound.strike.png",
+      "w": 3344,
+      "h": 119,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.38,
+      "frames": 11,
+      "frameW": 304,
+      "fps": 15.71,
+      "hitFrame": 6
+    },
+    "unit.bat.strike": {
+      "file": "sprites/unit.bat.strike.png",
+      "w": 2904,
+      "h": 199,
+      "anchorX": 0.5,
+      "anchorY": 0.444,
+      "cellsWide": 2.06,
+      "frames": 11,
+      "frameW": 264,
+      "fps": 15.71,
+      "hitFrame": 6
+    },
+    "unit.armored.strike": {
+      "file": "sprites/unit.armored.strike.png",
+      "w": 2321,
+      "h": 151,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.65,
+      "frames": 11,
+      "frameW": 211,
+      "fps": 15.71,
+      "hitFrame": 6
+    },
+    "unit.ram.strike": {
+      "file": "sprites/unit.ram.strike.png",
+      "w": 3575,
+      "h": 112,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.54,
+      "frames": 11,
+      "frameW": 325,
+      "fps": 15.71,
+      "hitFrame": 6
+    },
+    "unit.brute.strike": {
+      "file": "sprites/unit.brute.strike.png",
+      "w": 4092,
+      "h": 180,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 2.91,
+      "frames": 11,
+      "frameW": 372,
+      "fps": 15.71,
+      "hitFrame": 5
+    },
+    "unit.chief.strike": {
+      "file": "sprites/unit.chief.strike.png",
+      "w": 2541,
+      "h": 211,
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "cellsWide": 1.8,
+      "frames": 11,
+      "frameW": 231,
+      "fps": 15.71,
+      "hitFrame": 5
+    },
+    "building.catapult.shot": {
+      "file": "sprites/building.catapult.shot.png",
+      "w": 952,
+      "h": 224,
+      "anchorX": 0.428,
+      "anchorY": 0.96,
+      "cellsWide": 1.06,
+      "frames": 7,
+      "frameW": 136,
+      "fps": 12,
+      "releaseFrame": 3
+    },
+    "building.catapult.2.shot": {
+      "file": "sprites/building.catapult.2.shot.png",
+      "w": 1071,
+      "h": 248,
+      "anchorX": 0.432,
+      "anchorY": 0.96,
+      "cellsWide": 1.2,
+      "frames": 7,
+      "frameW": 153,
+      "fps": 12,
+      "releaseFrame": 2
+    },
+    "building.catapult.2.shot.fire": {
+      "file": "sprites/building.catapult.2.shot.fire.png",
+      "w": 1071,
+      "h": 248,
+      "anchorX": 0.432,
+      "anchorY": 0.96,
+      "cellsWide": 1.2,
+      "frames": 7,
+      "frameW": 153,
+      "fps": 12,
+      "releaseFrame": 2
+    },
+    "building.catapult.3.shot": {
+      "file": "sprites/building.catapult.3.shot.png",
+      "w": 1155,
+      "h": 272,
+      "anchorX": 0.456,
+      "anchorY": 0.96,
+      "cellsWide": 1.29,
+      "frames": 7,
+      "frameW": 165,
+      "fps": 12,
+      "releaseFrame": 3
+    },
+    "building.catapult.3.shot.fire": {
+      "file": "sprites/building.catapult.3.shot.fire.png",
+      "w": 1155,
+      "h": 272,
+      "anchorX": 0.456,
+      "anchorY": 0.96,
+      "cellsWide": 1.29,
+      "frames": 7,
+      "frameW": 165,
+      "fps": 12,
+      "releaseFrame": 3
+    },
+    "building.catapult.2.fire": {
+      "file": "sprites/building.catapult.2.fire.png",
+      "w": 153,
+      "h": 248,
+      "anchorX": 0.432,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.catapult.3.fire": {
+      "file": "sprites/building.catapult.3.fire.png",
+      "w": 165,
+      "h": 272,
+      "anchorX": 0.456,
+      "anchorY": 0.96,
+      "cellsWide": 1.29
+    },
+    "building.tartower.2.glow": {
+      "file": "sprites/building.tartower.2.glow.png",
+      "w": 154,
+      "h": 231,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.2
+    },
+    "building.tartower.3.glow": {
+      "file": "sprites/building.tartower.3.glow.png",
+      "w": 180,
+      "h": 243,
+      "anchorX": 0.501,
+      "anchorY": 0.96,
+      "cellsWide": 1.41
+    },
+    "building.tartower.glow": {
+      "file": "sprites/building.tartower.glow.png",
+      "w": 136,
+      "h": 208,
+      "anchorX": 0.5,
+      "anchorY": 0.96,
+      "cellsWide": 1.06
+    },
+    "fx.frenzy.2": {
+      "file": "sprites/fx.frenzy.2.png",
+      "w": 76,
+      "h": 46,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "cellsWide": 0.59
+    },
+    "fx.frenzy.3": {
+      "file": "sprites/fx.frenzy.3.png",
+      "w": 100,
+      "h": 60,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "cellsWide": 0.78
+    },
+    "fx.frenzy": {
+      "file": "sprites/fx.frenzy.png",
+      "w": 56,
+      "h": 34,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "cellsWide": 0.44
+    },
+    "fx.lightning.2": {
+      "file": "sprites/fx.lightning.2.png",
+      "w": 256,
+      "h": 48,
+      "anchorX": 0,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "fx.lightning.3": {
+      "file": "sprites/fx.lightning.3.png",
+      "w": 256,
+      "h": 48,
+      "anchorX": 0,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "fx.lightning": {
+      "file": "sprites/fx.lightning.png",
+      "w": 256,
+      "h": 48,
+      "anchorX": 0,
+      "anchorY": 0.5,
+      "cellsWide": 2
+    },
+    "fx.spark": {
+      "file": "sprites/fx.spark.png",
+      "w": 64,
+      "h": 64,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "cellsWide": 0.5
+    },
+    "building.mages.1": {
+      "file": "sprites/building.mages.png",
+      "w": 100,
+      "h": 264,
+      "anchorX": 0.467,
+      "anchorY": 0.96,
+      "cellsWide": 0.78
+    },
+    "building.clerics.1": {
+      "file": "sprites/building.clerics.png",
+      "w": 95,
+      "h": 264,
+      "anchorX": 0.483,
+      "anchorY": 0.96,
+      "cellsWide": 0.74
+    },
+    "building.berserkers.1": {
+      "file": "sprites/building.berserkers.png",
+      "w": 168,
+      "h": 170,
+      "anchorX": 0.499,
+      "anchorY": 0.96,
+      "cellsWide": 1.31
+    }
+  }
+}

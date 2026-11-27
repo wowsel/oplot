@@ -1,0 +1,30 @@
+{
+ "commit": "038024d",
+ "seeds": 200,
+ "rows": {
+  "reckless": {
+   "games": 200,
+   "won": 0.715,
+   "kingFalls": 11.24,
+   "free": 2.01,
+   "firstCostly": 2,
+   "score": 7511.776223776224
+  },
+  "steady": {
+   "games": 200,
+   "won": 0.735,
+   "kingFalls": 13.485,
+   "free": 2.17,
+   "firstCostly": 2,
+   "score": 7124.639455782313
+  },
+  "sensible": {
+   "games": 200,
+   "won": 1,
+   "kingFalls": 14.065,
+   "free": 2.625,
+   "firstCostly": 4,
+   "score": 7629.05
+  }
+ }
+}

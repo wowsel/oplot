@@ -1,0 +1,1722 @@
+/* «Оплот»: the page, the two layers, and the panels over the field. Warm wood and stone, parchment,
+   gold, and the royal blue of the king's side — the colours of the painted land. */
+
+:root {
+  --wood-hi: #5a3f2a;
+  --wood: #45301f;
+  --wood-lo: #2f2015;
+  --wood-edge: #1c120b;
+  --parchment: #f3e4c1;
+  --parchment-lo: #e3cf9f;
+  --ink: #3a2a1c;
+  --ink-soft: #6b5640;
+  --cream: #f8ebcd;
+  --gold: #ffcf4a;
+  --gold-lo: #dea126;
+  --gold-edge: #7a5310;
+  --blue-hi: #4a74d6;
+  --blue: #2b4fa8;
+  --blue-lo: #1b357c;
+  --blue-edge: #0e1c47;
+  --stone-hi: #c9c0ae;
+  --stone: #9a917f;
+  --stone-edge: #4a4336;
+  --red: #e5584a;
+  --green: #7fd067;
+  --night: #8ea0ea;
+  --ui-font: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, "DejaVu Sans", Arial, sans-serif;
+  --head-font: Georgia, "Times New Roman", "DejaVu Serif", serif;
+  --gap: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1b2417;
+  color: var(--cream);
+  font-family: var(--ui-font);
+  font-size: 16px;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The field and the interface are two layers side by side: a press on a panel never reaches the field. */
+#stage, #ui { position: absolute; inset: 0; }
+#stage { touch-action: none; cursor: default; }
+#stage canvas { display: block; width: 100%; height: 100%; }
+#ui { pointer-events: none; }
+#ui button, #ui select, #ui .card, #ui .panel, #ui .veil, #ui .lands, #ui .scout, #ui .dev-panel, #ui .rotate { pointer-events: auto; }
+
+.hud {
+  position: absolute;
+  inset: 0;
+  padding:
+    max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right))
+    max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus { outline: none; }
+
+/* ---------- coins, sun and moon ---------- */
+
+.coin {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3b8 0 18%, #ffd24a 40%, #d99a1c 100%);
+  border: 2px solid var(--gold-edge);
+  box-shadow: inset 0 0 0 2px rgba(255, 244, 190, 0.55);
+  flex: none;
+}
+.coin-small { width: 16px; height: 16px; border-width: 1.5px; box-shadow: inset 0 0 0 1.5px rgba(255, 244, 190, 0.55); }
+
+.sun, .moon { display: inline-block; width: 18px; height: 18px; border-radius: 50%; flex: none; }
+.sun { background: radial-gradient(circle at 40% 35%, #fff7c9, #ffc93a 60%, #f09a1c); box-shadow: 0 0 8px rgba(255, 205, 80, 0.8); }
+.moon { background: #dfe6ff; box-shadow: inset -6px -2px 0 0 #8a97d6, 0 0 8px rgba(160, 180, 255, 0.7); }
+
+/* ---------- the top bar ---------- */
+
+/* The top row: the battle's numbers on the left, the squads in the middle, scouts and pause on the right. */
+.top {
+  position: absolute;
+  top: max(var(--gap), env(safe-area-inset-top));
+  left: max(var(--gap), env(safe-area-inset-left));
+  right: max(var(--gap), env(safe-area-inset-right));
+  /* A flow: the numbers, then the squads, going on to a line of their own where the window is narrow;
+     nothing ever lies on anything. The corner's buttons keep the right end of the first line. */
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 10px;
+  /* The width of the corner's buttons, as they are now: told by the corner itself. */
+  padding-right: calc(var(--corner-w, 104px) + 10px);
+  pointer-events: none;
+}
+.topbar { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; }
+.king-row { flex: 0 0 100%; display: flex; }
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: linear-gradient(var(--wood-hi), var(--wood) 55%, var(--wood-lo));
+  border: 2px solid var(--wood-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 222, 170, 0.32), inset 0 0 0 1px rgba(255, 207, 74, 0.22), 0 3px 0 var(--wood-edge), 0 8px 16px rgba(0, 0, 0, 0.4);
+  font-weight: 700;
+  font-size: 17px;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+.chip-gold b { font-size: 22px; color: var(--gold); min-width: 1.2em; }
+.chip-day.is-night { color: #dfe6ff; }
+.chip-label { font-weight: 600; opacity: 0.85; }
+.chip-num { min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.chip-enemies { color: #ffd0c6; }
+/* By night: the look at the whole land, small, beside the ability. */
+.btn-look { align-self: flex-end; min-height: 44px; padding: 6px 12px; font-size: 14px; }
+/* The surges of the night: which is next and when, with a thin bar that fills as it nears. */
+.chip-surge { position: relative; overflow: hidden; color: #ffe7a8; font-variant-numeric: tabular-nums; }
+.chip-surge b { color: #fff; }
+.chip-surge.is-near b { color: #ff9a80; }
+.surge-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0, 0, 0, 0.35); }
+.surge-bar span { display: block; height: 100%; background: linear-gradient(90deg, #e0a53a, #ff6a4a); }
+.short { display: none; }
+
+.meter {
+  display: block;
+  width: 150px;
+  height: 14px;
+  border-radius: 7px;
+  background: #1d130c;
+  border: 1.5px solid #120b06;
+  overflow: hidden;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+.meter-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#a6ea8c, #58b548);
+  transition: width 0.2s linear;
+}
+.meter-fill.is-low { background: linear-gradient(#ff9a8c, #d8442f); }
+
+/* ---------- notices ---------- */
+
+/* The banner a night opens with: high in the middle, over the field, never in the way of a press. */
+/* What has just happened: one line under the top bar, for two seconds, clear of the middle of the screen. */
+.news {
+  position: absolute; left: 50%; top: calc(max(var(--gap), env(safe-area-inset-top)) + 62px); transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 32px); pointer-events: none;
+  padding: 7px 20px; border-radius: 999px; border: 2px solid #c8503f;
+  background: rgba(40, 18, 12, 0.9); color: #ffe1d8; font: 700 17px var(--ui-font); text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  animation: news 2s ease-out both;
+}
+@keyframes news {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(1.06); }
+  8%, 85% { opacity: 1; transform: translateX(-50%); }
+  100% { opacity: 0; transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) { .news { animation: banner-fade 2s linear both; } }
+.night-banner {
+  position: absolute; left: 50%; top: 15%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: max-content; max-width: calc(100% - 32px); pointer-events: none; text-align: center;
+  color: var(--cream); text-shadow: 0 2px 0 #000, 0 0 6px #000, 0 0 18px rgba(0, 0, 0, 0.9);
+  /* A soft dark band behind the words: they stay readable over roads, walls and the castle. */
+  padding: 14px 56px 16px; border-radius: 999px;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(10, 12, 22, 0.72) 0%, rgba(10, 12, 22, 0.6) 70%, rgba(10, 12, 22, 0) 100%);
+  animation: banner 2.5s ease-in-out both;
+}
+.night-banner b { font-family: var(--head-font); font-size: 52px; line-height: 1.05; letter-spacing: 0.02em; color: #ffe7a8; }
+.night-banner p { margin: 4px 0 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+@keyframes banner {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  14% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .night-banner { animation: banner-fade 2.5s linear both; } }
+@keyframes banner-fade { 0%, 100% { opacity: 0; } 8%, 85% { opacity: 1; } }
+
+/* The scouts' list while the lesson speaks of it: marked as a spot on the field is. */
+.scout.is-taught { outline: 3px solid #ffd24a; outline-offset: 2px; animation: taught 1.1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .scout.is-taught { animation: none; } }
+@keyframes taught { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 74, 0.0); } 50% { box-shadow: 0 0 0 7px rgba(255, 210, 74, 0.45); } }
+/* A lesson of the first battle: read through, never pressed, except for «Пропустить». */
+.plaque-lesson { display: flex; align-items: center; gap: 14px; max-width: 600px; text-align: left; pointer-events: none; background: linear-gradient(#fff2c9, #f1d995); }
+.lesson-skip {
+  pointer-events: auto; flex: none; min-height: 36px; padding: 4px 12px; border-radius: 9px;
+  border: 2px solid var(--wood-edge); background: linear-gradient(var(--wood-hi), var(--wood)); color: var(--cream);
+  font: 700 13px var(--ui-font); cursor: pointer;
+}
+.morning-lesson { flex-basis: 100%; font-size: 14px; color: var(--ink); border-top: 1px solid rgba(58, 42, 28, 0.25); padding-top: 4px; }
+
+/* What the player is told lies along the bottom, over the river: nothing is built there, and the
+   castle, the passes and the plots stay in sight. */
+.notices {
+  position: absolute;
+  bottom: calc(max(var(--gap), env(safe-area-inset-bottom)) + 44px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 8px;
+  width: min(640px, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.plaque {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--wood-edge);
+  background: linear-gradient(var(--parchment), var(--parchment-lo));
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 2px rgba(222, 161, 38, 0.35), 0 3px 0 var(--wood-edge), 0 10px 22px rgba(0, 0, 0, 0.35);
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: center;
+  animation: drop-in 0.25s ease-out;
+}
+.plaque-morning { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; align-items: baseline; min-height: 48px; }
+.plaque-morning b { font-family: var(--head-font); font-size: 19px; }
+/* The king is down: a small plate in the left corner under the battle's numbers. It covers neither the
+   fight nor the marks at the gates, dims nothing and takes no press. */
+.king-fallen {
+  display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 12px;
+  pointer-events: none; color: #ffe1d8; background: rgba(40, 10, 6, 0.86); border: 2px solid #b8452f;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); animation: king-fallen 0.3s ease-out both;
+}
+.king-fallen-pic { width: 34px; height: 34px; filter: grayscale(0.8) brightness(0.9); }
+.king-fallen-text { display: flex; flex-direction: column; line-height: 1.15; }
+.king-fallen b { font-size: 14px; color: #ff9c85; }
+.king-fallen b i { font-style: normal; color: #ffcabb; }
+.king-fallen span span { font-size: 13px; }
+.king-fallen strong { font-size: 15px; color: #fff3d6; font-variant-numeric: tabular-nums; }
+@keyframes king-fallen { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .king-fallen { animation: none; } }
+.plaque-hint { max-width: 560px; }
+
+.toast {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(40, 18, 12, 0.92);
+  border: 2px solid #c8503f;
+  color: #ffe1d8;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  animation: drop-in 0.18s ease-out;
+}
+
+.keys {
+  position: absolute;
+  left: max(var(--gap), env(safe-area-inset-left));
+  bottom: max(var(--gap), env(safe-area-inset-bottom));
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(24, 16, 10, 0.55);
+  color: rgba(248, 235, 205, 0.92);
+  font-size: 14px;
+  pointer-events: none;
+  /* Clear of the buttons of the lower right corner: in a narrow window the line goes on to a second one. */
+  max-width: calc(100% - 430px);
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--gold-edge);
+  font-weight: 800;
+  font-size: 16px;
+  transition: transform 0.06s, filter 0.12s;
+}
+.btn:active:not(:disabled) { transform: translateY(2px); }
+.btn-gold {
+  background: linear-gradient(#ffe489, var(--gold) 45%, var(--gold-lo));
+  color: #3a2408;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 3px 0 var(--gold-edge), 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+.btn-gold:hover:not(:disabled) { filter: brightness(1.07); }
+.btn-gold:disabled {
+  background: linear-gradient(#cdbf9f, #b3a27e);
+  border-color: #7d6e52;
+  color: #6a5a44;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #7d6e52;
+  cursor: not-allowed;
+}
+.btn-wood {
+  background: linear-gradient(var(--wood-hi), var(--wood) 55%, var(--wood-lo));
+  border-color: var(--wood-edge);
+  color: var(--cream);
+  box-shadow: inset 0 1px 0 rgba(255, 222, 170, 0.28), 0 3px 0 var(--wood-edge), 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+.btn-big { min-width: 200px; min-height: 56px; font-size: 19px; }
+
+.price { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+
+.actions {
+  position: absolute;
+  right: max(var(--gap), env(safe-area-inset-right));
+  bottom: max(var(--gap), env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* The night starts when the button is held: the fill runs across it while it is. */
+.btn-night {
+  position: relative;
+  overflow: hidden;
+  min-width: 250px;
+  min-height: 68px;
+  padding: 8px 22px;
+  border-color: var(--blue-edge);
+  background: linear-gradient(var(--blue-hi), var(--blue) 50%, var(--blue-lo));
+  color: #f4f6ff;
+  box-shadow: inset 0 1px 0 rgba(220, 230, 255, 0.5), inset 0 0 0 2px rgba(255, 207, 74, 0.45), 0 4px 0 var(--blue-edge), 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+.btn-night-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 207, 74, 0.95), rgba(255, 170, 60, 0.95));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.btn-night.is-held .btn-night-fill { transform: scaleX(1); transition: transform var(--hold-ms, 500ms) linear; }
+.btn-night-text { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.btn-night-text b { font-family: var(--head-font); font-size: 22px; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+.btn-night-text small { font-size: 13px; font-weight: 600; opacity: 0.9; }
+
+/* The ability: a round button; the shade sweeps off as it recharges. */
+.btn-ability {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 3px solid var(--wood-edge);
+  padding: 0;
+  background: radial-gradient(circle at 35% 30%, var(--blue-hi), var(--blue) 55%, var(--blue-lo));
+  box-shadow: inset 0 2px 0 rgba(220, 230, 255, 0.4), 0 4px 0 var(--wood-edge), 0 10px 20px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+.btn-ability::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(rgba(12, 8, 16, 0.72) var(--cooldown, 0deg), transparent 0);
+}
+.btn-ability.is-ready { border-color: var(--gold); box-shadow: inset 0 2px 0 rgba(220, 230, 255, 0.4), 0 0 0 3px rgba(255, 207, 74, 0.4), 0 4px 0 var(--wood-edge), 0 10px 20px rgba(0, 0, 0, 0.45); }
+.btn-ability:disabled { filter: grayscale(0.8) brightness(0.7); cursor: default; }
+.btn-ability:active:not(:disabled) { transform: scale(0.96); }
+.btn-ability-face { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; line-height: 1.25; text-shadow: 0 2px 2px rgba(0, 0, 0, 0.7); }
+.btn-ability-face b { font-size: 17px; }
+.btn-ability-face small { font-size: 13px; font-weight: 700; opacity: 0.95; }
+
+/* ---------- the card ---------- */
+
+.card {
+  position: absolute;
+  top: calc(max(var(--gap), env(safe-area-inset-top)) + 64px);
+  width: min(380px, calc(50% - 24px));
+  max-height: calc(100% - 180px);
+  overflow-y: auto;
+  padding: 0 14px 14px;
+  border-radius: 16px;
+  border: 3px solid var(--wood-edge);
+  background: linear-gradient(var(--parchment), var(--parchment-lo));
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--gold-lo), 0 0 0 4px var(--wood-edge), 0 7px 0 var(--wood-edge), 0 18px 34px rgba(0, 0, 0, 0.5);
+  animation: card-in 0.18s ease-out;
+  z-index: 2;
+}
+.card-left { left: max(var(--gap), env(safe-area-inset-left)); }
+.card-right { right: max(var(--gap), env(safe-area-inset-right)); }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.card-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(248, 235, 205, 0.85);
+  font-size: 28px;
+  line-height: 1;
+  z-index: 1;
+}
+.card-close:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+/* The head of a card: a banner in the king's blue with the picture of the building on it. */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  margin: 0 -14px 12px;
+  padding: 10px 52px 10px 14px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(var(--blue-hi), var(--blue) 45%, var(--blue-lo));
+  border-bottom: 3px solid var(--gold-lo);
+  box-shadow: inset 0 1px 0 rgba(220, 230, 255, 0.45), 0 2px 0 var(--gold-edge);
+  color: var(--cream);
+}
+.card-title { min-width: 0; }
+.card-head h2 { margin: 0; font-family: var(--head-font); font-size: 23px; line-height: 1.15; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
+.card-head p { margin: 3px 0 0; color: rgba(236, 240, 255, 0.88); font-size: 14px; line-height: 1.25; }
+
+.pic { display: flex; align-items: flex-end; justify-content: center; flex: none; pointer-events: none; }
+.pic img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.35)); }
+.card-pic { width: 68px; height: 68px; margin: -4px 0; }
+.offer-pic { width: 56px; height: 64px; margin: -4px 0 -4px -4px; }
+
+.facts { list-style: none; margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(58, 42, 28, 0.08); font-size: 15px; line-height: 1.45; }
+.facts-note { color: var(--ink-soft); margin-top: 4px; }
+/* What a tower spot's place is good for, on a land of the march: a word of advice under the card's title. */
+.place-role { margin: 4px 0 0; font-size: 13px; line-height: 1.3; font-weight: 700; color: #8a4a12; }
+
+.offers { display: flex; flex-direction: column; gap: 10px; }
+.offers-lead { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3));
+  border: 1.5px solid rgba(58, 42, 28, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.offer.is-blocked .offer-pic img { filter: grayscale(0.7) opacity(0.75); }
+.offer-text { flex: 1; min-width: 0; }
+.offer-text b { display: block; font-size: 17px; line-height: 1.15; }
+.offer-text p { margin: 3px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+.offer-text .offer-why { color: #a8301f; font-weight: 700; }
+/* Whether the purchase pays back: a quiet line, and a loud one when it no longer does. */
+.offer-text .offer-pays { font-size: 13px; color: #2f6b22; font-weight: 700; }
+.offer-text .offer-pays.is-late { color: #b0481c; }
+.plaque-advice { max-width: 620px; pointer-events: none; background: linear-gradient(#ffe9a6, #f2cd69); font-weight: 700; }
+.offer .btn { flex: none; flex-direction: column; gap: 2px; min-width: 104px; padding: 6px 12px; }
+
+/* ---------- pause and result ---------- */
+
+.veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 10, 8, 0.62);
+  animation: fade-in 0.25s ease-out;
+  /* Over everything on the field's panels, a card included: nothing is pressed from under a pause. */
+  z-index: 5;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.panel {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 26px 30px;
+  border-radius: 18px;
+  border: 3px solid var(--wood-edge);
+  background: linear-gradient(var(--parchment), var(--parchment-lo));
+  color: var(--ink);
+  text-align: center;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35), 0 0 0 2px var(--gold-lo), 0 0 0 4px var(--wood-edge), 0 8px 0 var(--wood-edge), 0 24px 50px rgba(0, 0, 0, 0.55);
+}
+/* A heading on a banner. */
+.panel h1.ribbon {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 44px 9px;
+  border-radius: 10px;
+  border: 2px solid var(--blue-edge);
+  background: linear-gradient(var(--blue-hi), var(--blue) 50%, var(--blue-lo));
+  box-shadow: inset 0 1px 0 rgba(220, 230, 255, 0.5), inset 0 0 0 2px rgba(255, 207, 74, 0.5), 0 3px 0 var(--blue-edge);
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+  font-size: 40px;
+}
+.result.is-lost h1.ribbon {
+  border-color: #3d0d07;
+  background: linear-gradient(#b5493a, #8a2a1d 50%, #641a10);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 210, 0.45), inset 0 0 0 2px rgba(0, 0, 0, 0.18), 0 3px 0 #3d0d07;
+  color: #ffe9d6;
+}
+.panel h1 { margin: 0 0 6px; font-family: var(--head-font); font-size: 44px; line-height: 1.1; }
+.panel h3 { margin: 16px 0 8px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
+.result-note { margin: 0; font-size: 17px; color: var(--ink-soft); }
+.scores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 22px; text-align: left; font-size: 16px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 18px; margin: 0; text-align: left; font-size: 15px; }
+.stats div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 1px dashed rgba(58, 42, 28, 0.3); }
+.stats dt { color: var(--ink-soft); }
+.stats dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.stats .stats-wide { grid-column: 1 / -1; }
+.scores li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed rgba(58, 42, 28, 0.3); }
+.scores li.has-loss { flex-wrap: wrap; }
+.scores small { order: 3; flex-basis: 100%; font-size: 13px; line-height: 1.25; color: #8a3a2a; font-weight: 700; }
+.scores .loss-short { display: none; }
+.result-parts { margin: -12px 0 6px; font-size: 14px; font-weight: 700; color: #8a3a2a; }
+.result-rule { margin: 0 0 14px; font-size: 13px; line-height: 1.3; color: var(--ink-soft); }
+.morning-loss { flex-basis: 100%; font-size: 13px; font-weight: 700; color: #8a3a2a; }
+.result-total { margin: 16px 0 18px; font-size: 22px; }
+.result-total b { font-family: var(--head-font); font-size: 30px; }
+.pause h1.ribbon { margin-bottom: 18px; }
+
+/* ---------- squads ---------- */
+
+.squads { display: flex; justify-content: flex-start; gap: 6px; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; }
+.squad { flex: none; white-space: nowrap; }
+.squad {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 12px;
+  border: 2px solid var(--wood-edge);
+  background: linear-gradient(var(--wood-hi), var(--wood) 55%, var(--wood-lo));
+  box-shadow: inset 0 1px 0 rgba(255, 222, 170, 0.28), 0 3px 0 var(--wood-edge), 0 8px 16px rgba(0, 0, 0, 0.35);
+  color: var(--cream);
+  text-align: left;
+}
+.squad-disc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), var(--tint) 55%);
+  border: 2px solid rgba(12, 8, 5, 0.75);
+  font-weight: 800;
+  font-size: 17px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  flex: none;
+}
+.squad-pic { position: absolute; left: -3px; right: -3px; bottom: -1px; height: 40px; }
+/* With its picture a badge needs no letter and no coloured disc. */
+.squad-disc:has(.squad-pic) { color: transparent; text-shadow: none; background: radial-gradient(circle at 50% 60%, rgba(120, 160, 255, 0.5), rgba(43, 79, 168, 0.25) 70%); border-color: rgba(14, 28, 71, 0.8); }
+.squad-text { display: flex; flex-direction: column; line-height: 1.1; }
+.squad-text b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.squad-text small { font-size: 13px; opacity: 0.85; white-space: nowrap; }
+/* The key that chooses the squad: a small tab on the badge's corner, clear of its words. */
+.squad-key { position: absolute; top: -7px; left: -5px; min-width: 17px; height: 17px; padding: 0 3px; border-radius: 6px; background: #1d130c; border: 1.5px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 800; line-height: 14px; text-align: center; }
+.squad.is-chosen {
+  border-color: var(--gold);
+  background: linear-gradient(var(--blue-hi), var(--blue) 55%, var(--blue-lo));
+  box-shadow: 0 0 0 3px rgba(255, 207, 74, 0.45), 0 3px 0 var(--wood-edge), 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+.squad.is-fighting .squad-text small { color: #ffb4a6; }
+.squad.is-following .squad-text small { color: var(--gold); }
+.squad.is-down { filter: grayscale(0.9) brightness(0.8); }
+.squad-all { justify-content: center; padding: 4px 12px; }
+
+.plaque-order { background: linear-gradient(#ffe9a6, #f2cd69); font-weight: 700; font-size: 15px; }
+
+/* ---------- the corner: scouts and pause ---------- */
+
+.corner { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.corner-buttons { display: flex; gap: 8px; }
+.btn-square { width: 48px; min-width: 48px; height: 48px; padding: 0; }
+/* The perks of the battle: their icons on one button; the list hangs under it, at the right edge. */
+.hud-perks { position: relative; }
+.hud-perks-button { display: flex; align-items: center; gap: 4px; height: 48px; min-width: 48px; padding: 0 8px; }
+.hud-perk { display: block; --g: var(--gold); }
+.hud-perks-button .lo-icon, .hud-perks-button .lo-icon.is-painted { width: 30px; height: 30px; }
+.hud-perks-button .lo-icon svg { width: 20px; height: 20px; }
+.hud-perks-button .lo-icon b { font-size: 16px; }
+.hud-perks-list {
+  position: absolute; top: 56px; right: 0; z-index: 5;
+  width: max-content; max-width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 150px); overflow-y: auto;
+  padding: 10px 12px; border-radius: 12px; border: 2px solid var(--wood-edge);
+  background: linear-gradient(var(--parchment), var(--parchment-lo)); color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 0 var(--wood-edge), 0 10px 22px rgba(0, 0, 0, 0.35);
+  font-size: 14px; line-height: 1.35; text-align: left; --g: #8a6a2a;
+}
+.hud-perks-list h4 { margin: 0 0 6px; font-family: var(--head-font); font-size: 16px; }
+.hud-perk-row { display: grid; grid-template-columns: max-content 1fr; gap: 10px; align-items: start; padding: 5px 0; border-top: 1px dashed rgba(58, 42, 28, 0.3); }
+.hud-perk-row p { margin: 0; }
+.hud-perk-row p b, .hud-perk-row p span { display: block; }
+.hud-perk-row p b { font-weight: 800; }
+.hud-perk-row p span.is-price { color: #8a4a12; }
+.hud-perks-list .lo-icon, .hud-perks-list .lo-icon.is-painted { width: 34px; height: 34px; }
+@media (max-height: 500px) {
+  /* A phone: the icons two by two on a square button, so that the row of the top stays as it was. */
+  .hud-perks-button { display: grid; grid-template-columns: 20px 20px; gap: 1px 2px; place-content: center; width: 48px; padding: 0; }
+  .hud-perks-button.n-1 { grid-template-columns: 34px; }
+  .hud-perks-button.n-2 { grid-template-columns: 20px 20px; }
+  .hud-perks-button .lo-icon, .hud-perks-button .lo-icon.is-painted { width: 20px; height: 20px; }
+  .hud-perks-button.n-1 .lo-icon, .hud-perks-button.n-1 .lo-icon.is-painted { width: 34px; height: 34px; }
+  .hud-perks-button .lo-icon svg { width: 14px; height: 14px; }
+  .hud-perks-button .lo-icon b { font-size: 13px; }
+  .hud-perks-list { top: 52px; max-width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 66px); padding: 7px 10px; font-size: 13px; line-height: 1.3; }
+  .hud-perks-list h4 { font-size: 14px; margin-bottom: 3px; }
+  .hud-perk-row { padding: 3px 0; gap: 8px; }
+  .hud-perks-list .lo-icon, .hud-perks-list .lo-icon.is-painted { width: 28px; height: 28px; }
+}
+.btn-wood.is-on { border-color: var(--gold); }
+.icon-pause { width: 16px; height: 18px; border-left: 5px solid var(--cream); border-right: 5px solid var(--cream); }
+.icon-eye {
+  width: 24px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--cream);
+  background: radial-gradient(circle, var(--cream) 0 3.5px, transparent 4px);
+}
+.btn-red {
+  background: linear-gradient(#f08a78, #d24a34 50%, #a82f1d);
+  border-color: #5c160c;
+  color: #fff6ee;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 3px 0 #5c160c;
+}
+
+.scout {
+  /* Wide enough for a gate's own name on one line beside who comes through it. */
+  width: max-content; min-width: 240px; max-width: min(430px, calc(100vw - 32px)); max-height: calc(100vh - 150px); overflow-y: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--wood-edge);
+  background: linear-gradient(var(--parchment), var(--parchment-lo));
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 3px 0 var(--wood-edge), 0 10px 22px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.scout h4 { margin: 0 0 6px; font-family: var(--head-font); font-size: 16px; }
+.scout-gate { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; padding: 4px 0; border-top: 1px dashed rgba(58, 42, 28, 0.3); align-items: start; cursor: default; }
+/* The badge of a gate: the arrow of its side on its own colour, then its name. */
+.gate-badge { display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 1.1; color: var(--ink); }
+.gate-badge i, .surge-gates i {
+  flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px;
+  font-style: normal; font-weight: 700; font-size: 17px; line-height: 1; color: #fff;
+  background: var(--gate, #a8301f); border: 2px solid #2a1c12; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.surge-gates { display: inline-flex; gap: 3px; }
+.surge-gates i { width: 20px; height: 20px; font-size: 14px; border-width: 1.5px; }
+/* The kinds of a gate side by side, going on to the next line when there are many. */
+.scout-foes { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: center; }
+.scout-foe { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; white-space: nowrap; }
+.scout-pic { width: 24px; height: 24px; }
+.scout-surge { display: grid; grid-template-columns: 34px 1fr; gap: 4px; align-items: start; padding: 1px 0; }
+.scout-surge + .scout-surge { border-top: 1px dotted rgba(58, 42, 28, 0.22); }
+.scout-surge i {
+  font-style: normal; font-weight: 700; text-align: center; line-height: 1.05; margin-top: 3px;
+  color: var(--cream); background: #a8301f; border-radius: 6px; padding: 2px 0;
+}
+.scout-surge i small { display: block; font-size: 13px; font-weight: 400; opacity: 0.9; }
+
+/* ---------- the joystick ---------- */
+
+.stick {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 244, 214, 0.55);
+  background: radial-gradient(circle, rgba(30, 20, 12, 0.18), rgba(30, 20, 12, 0.42));
+  pointer-events: none;
+}
+.stick-knob {
+  position: absolute;
+  left: 34px;
+  top: 34px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c9, #e7c25f 60%, #b88a25);
+  border: 2px solid var(--gold-edge);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- the lands ---------- */
+
+.lands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--ground, linear-gradient(#2c4426, #1b2a18 70%, #141f12)) center / cover no-repeat, #1b2a18;
+  isolation: isolate;
+}
+/* An evening over the land: the low sun's gold in the middle, the blue of the coming night at the edges. */
+.lands-dusk {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 44%, rgba(255, 176, 84, 0.5), rgba(255, 150, 70, 0.16) 55%, transparent 78%),
+    radial-gradient(ellipse 120% 100% at 50% 45%, transparent 30%, rgba(8, 10, 26, 0.72) 100%),
+    linear-gradient(rgba(44, 28, 66, 0.62), rgba(26, 30, 60, 0.5) 45%, rgba(8, 12, 26, 0.84));
+}
+.lands-head { text-align: center; }
+.lands-head h1 {
+  margin: 0;
+  font-family: var(--head-font);
+  font-size: clamp(64px, 13vh, 118px);
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: #ffd562;
+  text-shadow:
+    0 -1px 0 #fff0b8, 0 2px 0 #e0961f, 0 4px 0 #8a520c, 0 8px 0 rgba(20, 12, 4, 0.6),
+    0 14px 26px rgba(0, 0, 0, 0.75), 0 0 60px rgba(255, 170, 70, 0.35);
+}
+.lands-head p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 12px 0 0;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: rgba(252, 238, 206, 0.96);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+}
+.lands-head p::before, .lands-head p::after { content: ''; width: 74px; height: 2px; border-radius: 2px; }
+.lands-head p::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+.lands-head p::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+.lands-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: clamp(190px, 33vh, 310px);
+  height: clamp(170px, 30vh, 280px);
+  margin: 2px 0 -6px;
+}
+/* The ground it stands on, in the last light, and the fires inside. */
+.lands-hero::before {
+  content: '';
+  position: absolute;
+  left: -45%;
+  right: -45%;
+  bottom: -9%;
+  height: 46%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 196, 110, 0.55), rgba(255, 160, 70, 0.2) 45%, transparent 70%);
+  animation: hearth 5.5s ease-in-out infinite;
+}
+.lands-hero::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 1%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(10, 8, 20, 0.6), transparent 70%);
+}
+.lands-hero-pic { position: relative; z-index: 1; width: 100%; height: 100%; filter: drop-shadow(0 0 22px rgba(255, 186, 96, 0.4)); }
+.lands-hero-pic img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+@keyframes hearth {
+  0%, 100% { opacity: 0.82; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) { .lands-hero::before { animation: none; } }
+.lands-notice {
+  margin: 0;
+  max-width: 620px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(40, 18, 12, 0.85);
+  border: 1.5px solid #c8503f;
+  color: #ffe1d8;
+  font-size: 15px;
+  text-align: center;
+}
+.lands-list { display: flex; flex-direction: row; justify-content: center; gap: 14px; width: min(1180px, 100%); }
+.land { display: grid; grid-template-columns: 150px 1fr; gap: 12px 16px; align-items: center; flex: 1 1 0; min-width: 0; max-width: 580px; max-height: none; overflow: visible; padding: 16px 18px; text-align: left; }
+.land h2 { margin: 0; font-family: var(--head-font); font-size: 28px; }
+.land p { margin: 4px 0 0; color: var(--ink-soft); font-size: 15px; }
+.land .land-record { color: var(--ink); font-weight: 700; }
+.land-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.land.is-soon .land-picture { filter: grayscale(0.7) brightness(0.85); }
+.land.is-soon h2, .land.is-soon .land-desc { opacity: 0.75; }
+.land .land-soon { margin: 0; padding: 8px 22px; border-radius: 10px; border: 2px dashed var(--wood-edge); font: 700 18px var(--head-font); color: var(--ink-soft); letter-spacing: 0.04em; }
+.land .land-replaces { margin: 0; font-size: 13px; flex: 1 1 140px; }
+.land .land-locked { padding: 8px 14px; font-family: inherit; font-size: 15px; line-height: 1.3; letter-spacing: 0; }
+.land .replaces-short { display: none; }
+/* Said by the description where there is room for it. */
+.land .land-march { display: none; }
+/* The land's place in the ladder of lands. */
+.land .land-step { margin: 0 0 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+/* Three lands and more: a row of narrow cards, each with its picture on top. */
+.lands-list.is-many .land { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-items: start; max-width: 384px; gap: 10px; padding: 14px 16px; }
+.lands-list.is-many .land-picture { width: 100%; height: 118px; }
+.lands-list.is-many .land h2 { font-size: 25px; }
+.lands-list.is-many .land-actions { align-self: end; }
+.lands-list.is-many .land .btn-big { min-width: 0; flex: 1 1 auto; }
+.lands-list.is-many .land-castle { left: calc(50% - 17px); }
+/* Three tall cards: the castle above them is smaller, and the foot of the screen is left to its buttons. */
+.lands.has-many { padding-bottom: 66px; gap: 10px; }
+.lands.has-many .lands-hero { width: clamp(150px, 22vh, 230px); height: clamp(130px, 19vh, 200px); }
+.lands.has-many .lands-head h1 { font-size: clamp(60px, 9.4vh, 96px); }
+.land-picture {
+  position: relative;
+  width: 150px;
+  height: 100px;
+  border-radius: 10px;
+  border: 2px solid var(--wood-edge);
+  background: linear-gradient(#7fb257, #5f9342);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+.land-card-pic { display: block; width: 100%; height: 100%; object-fit: cover; }
+.land-road { position: absolute; left: 0; right: 0; top: 44px; height: 12px; background: #c9a76c; }
+.land-river { position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: #3d7fb9; border-top: 3px solid #d9c38a; }
+.land-castle {
+  position: absolute;
+  left: 58px;
+  top: 28px;
+  width: 34px;
+  height: 36px;
+  background: linear-gradient(#d8c7a6, #a8987b);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 rgba(16, 22, 12, 0.3);
+}
+.lands-full { position: absolute; right: 16px; bottom: 16px; }
+
+/* The level of a new battle: three segments of one bar, under the land. */
+.level {
+  min-height: 40px; min-width: 96px; padding: 4px 14px; border: 0; border-left: 2px solid var(--wood-edge);
+  background: linear-gradient(var(--wood-hi), var(--wood)); color: var(--cream);
+  font: 700 15px var(--ui-font); cursor: pointer;
+}
+.result-opened { margin: 4px 0 0; font-weight: 700; color: var(--gold-lo); }
+/* On a land's card: a narrow switch under the record, and what the level chosen means beside it. */
+
+.menu { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.menu .btn { min-width: 240px; }
+.menu-row { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+.menu-row .btn { min-width: 150px; }
+.menu-pair { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.menu .menu-pair .btn { min-width: 115px; flex: 1 1 115px; max-width: 240px; }
+/* The graphics and the language: the first keeps its line whole, the second is as wide as its one word. */
+.menu .menu-pair-lang { flex-wrap: nowrap; }
+.menu .menu-pair-lang .btn:first-child { flex: 1 1 auto; min-width: 0; max-width: none; white-space: nowrap; }
+.menu .menu-pair-lang .btn:last-child { flex: 0 0 auto; min-width: 0; padding-left: 12px; padding-right: 12px; }
+.restoring { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(10, 14, 10, 0.55); pointer-events: auto; }
+.restoring p { margin: 0; padding: 14px 24px; border-radius: 14px; background: linear-gradient(var(--parchment), var(--parchment-lo)); border: 3px solid var(--wood-edge); color: var(--ink); font-size: 18px; font-weight: 700; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.pause-body { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sound { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 300px; margin: 0 auto; }
+.slider { display: grid; grid-template-columns: 74px 1fr 44px; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.slider b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.slider input { width: 100%; height: 30px; margin: 0; accent-color: #c88a1c; cursor: pointer; }
+.slider.is-off { opacity: 0.45; }
+.btn-fast b { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+.btn-fast.is-on { background: linear-gradient(#ffe489, #ffcf4a 45%, #dea126); color: #3a2408; box-shadow: 0 0 0 2px #fff3c4, 0 0 16px rgba(255, 207, 74, 0.7); }
+.pause-note { margin: 14px 0 0; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+.result-new { margin-left: 12px; padding: 2px 10px; border-radius: 999px; background: #2f6b22; color: #fff; font-size: 15px; font-weight: 800; vertical-align: middle; }
+.result-record { margin: -8px 0 16px; color: var(--ink-soft); font-size: 15px; }
+
+/* ---------- the developer's panel ---------- */
+
+.dev { position: absolute; left: max(var(--gap), env(safe-area-inset-left)); bottom: 52px; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 6px; pointer-events: none; }
+.is-touch .dev { bottom: auto; top: 96px; flex-direction: column; }
+.dev-toggle {
+  min-width: 48px;
+  min-height: 32px;
+  border-radius: 8px;
+  border: 1.5px solid #0d1a12;
+  background: rgba(16, 40, 28, 0.85);
+  color: #9ff0c0;
+  font: 700 12px/1 ui-monospace, "DejaVu Sans Mono", monospace;
+}
+.dev-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 190px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid #0d1a12;
+  background: rgba(16, 40, 28, 0.94);
+  color: #d6ffe6;
+  font-size: 13px;
+}
+.dev-panel button, .dev-panel select { min-height: 32px; border-radius: 6px; border: 1px solid #0d1a12; background: #2a5a42; color: #eafff2; font-size: 13px; }
+.dev-panel button.is-on { background: #c79a1e; color: #201400; }
+.dev-row { display: grid; grid-template-columns: 1fr 64px; gap: 6px; }
+.dev-readout { font: 12px/1.2 ui-monospace, "DejaVu Sans Mono", monospace; color: #9ff0c0; }
+.dev-mark {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(16, 40, 28, 0.8);
+  color: #9ff0c0;
+  font: 700 11px/1.2 ui-monospace, "DejaVu Sans Mono", monospace;
+  pointer-events: none;
+}
+
+/* ---------- turn the phone ---------- */
+
+.rotate { display: none; }
+@media (orientation: portrait) and (max-width: 600px) {
+  .rotate {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: #1b2417;
+    font-size: 20px;
+    text-align: center;
+    padding: 24px;
+  }
+  .rotate-phone { width: 110px; height: 60px; border: 4px solid var(--cream); border-radius: 12px; }
+}
+
+/* ---------- a low screen: a phone on its side ---------- */
+
+@media (max-height: 500px) {
+  :root { --gap: 6px; }
+  .top { gap: 4px 6px; padding-right: calc(var(--corner-w, 98px) + 6px); }
+  .topbar { gap: 4px; }
+  .chip { min-height: 40px; padding: 4px 9px; gap: 6px; font-size: 14px; border-radius: 10px; }
+  .chip-gold b { font-size: 18px; }
+  .chip-label { display: none; }
+  .meter { width: 64px; height: 12px; }
+  .chip-num { min-width: 2.2em; }
+  .coin { width: 18px; height: 18px; }
+  .sun, .moon { width: 15px; height: 15px; }
+
+  .long { display: none; }
+  .short { display: inline; }
+
+  /* A badge is a square: the disc, the count under it; what the squad does is told by the colour of the count. */
+  .squads { gap: 4px; }
+  .squad { flex-direction: column; justify-content: center; width: 48px; padding: 2px; gap: 1px; border-radius: 10px; }
+  .squad-disc { width: 25px; height: 25px; font-size: 13px; border-width: 1.5px; }
+  .squad-text { align-items: center; }
+  .squad-text b { font-size: 13px; }
+  .squad-text small { display: none; }
+  .squad.is-following .squad-text b { color: var(--gold); }
+  .squad.is-fighting .squad-text b { color: #ff9c8a; }
+  .squad-all { width: 48px; padding: 2px; font-size: 13px; }
+
+  /* Along the bottom, to the left of the buttons. A finger in the joystick's corner goes through it. */
+  .notices {
+    bottom: max(var(--gap), env(safe-area-inset-bottom));
+    left: max(var(--gap), env(safe-area-inset-left));
+    transform: none;
+    align-items: flex-start;
+    gap: 5px;
+    width: calc(100% - 330px);
+  }
+  .plaque-hint { max-width: 430px; text-align: left; }
+  /* A card takes a side of the screen: what lies along the bottom would stick out from under it. */
+  .hud:has(.card) .notices { display: none; }
+  .plaque { padding: 5px 12px; font-size: 13px; line-height: 1.25; border-radius: 10px; }
+  .plaque-morning { gap: 10px; min-height: 0; flex-wrap: wrap; justify-content: center; }
+  .plaque-morning b { font-size: 14px; }
+  .plaque-order { font-size: 13px; }
+  .toast { padding: 6px 14px; font-size: 14px; }
+  .news { top: calc(max(var(--gap), env(safe-area-inset-top)) + 42px); padding: 4px 14px; font-size: 14px; }
+
+  .scout { min-width: 200px; max-width: 410px; padding: 7px 9px; font-size: 13px; }
+  .scout h4 { font-size: 14px; margin-bottom: 4px; }
+  .scout-gate { padding: 2px 0; gap: 3px 8px; }
+  .gate-badge { font-size: 13px; gap: 3px; }
+  .gate-badge i { width: 20px; height: 20px; font-size: 14px; }
+  .surge-gates i { width: 17px; height: 17px; font-size: 13px; }
+  
+  .btn-night { min-width: 168px; min-height: 54px; padding: 4px 12px; }
+  .btn-night-text b { font-size: 17px; }
+  .btn-night-text small { font-size: 13px; }
+  .btn-ability { width: 86px; height: 86px; }
+  .btn-ability-face b { font-size: 15px; }
+  .actions { gap: 8px; }
+  .actions .btn-wood { min-height: 48px; padding: 6px 12px; font-size: 14px; }
+
+  /* The card is a panel down one side of the screen. */
+  .card {
+    top: calc(max(var(--gap), env(safe-area-inset-top)) + 54px);
+    width: min(364px, 44%);
+    /* As tall as what it says, and no taller than the screen: a long card scrolls. */
+    max-height: calc(100% - max(var(--gap), env(safe-area-inset-top)) - 54px - max(var(--gap), env(safe-area-inset-bottom)));
+    padding: 0 9px 9px;
+    border-radius: 12px;
+    border-width: 2px;
+  }
+  .card-close { top: 0; right: 0; }
+  .card-head { min-height: 48px; margin: 0 -9px 8px; padding: 6px 46px 6px 10px; gap: 8px; border-radius: 9px 9px 0 0; border-bottom-width: 2px; }
+  .card-head h2 { font-size: 17px; }
+  .card-head p { font-size: 13px; margin-top: 1px; }
+  .card-pic { width: 44px; height: 44px; margin: -2px 0; }
+  .offer-pic { width: 38px; height: 46px; margin: -2px 0 -2px -2px; }
+  .facts { padding: 6px 8px; font-size: 13px; margin-bottom: 8px; }
+  .offers { gap: 6px; }
+  .offers-lead { font-size: 13px; }
+  .offer { padding: 7px 8px; gap: 8px; border-radius: 10px; }
+  .offer-text b { font-size: 14px; }
+  .offer-text p { font-size: 13px; line-height: 1.25; margin-top: 2px; }
+  .offer .btn { min-width: 86px; min-height: 48px; padding: 4px 8px; font-size: 13.5px; }
+
+  .panel { padding: 12px 18px; border-radius: 14px; }
+  .panel h1 { font-size: 28px; margin-bottom: 2px; }
+  .panel h1.ribbon { font-size: 26px; padding: 3px 30px 5px; margin-bottom: 6px; }
+  .squad-pic { height: 30px; left: -2px; right: -2px; }
+  .scout-pic { width: 20px; height: 20px; }
+  .scout-surge { grid-template-columns: 28px 1fr; gap: 3px; }
+  .scout-surge i { font-size: 13px; }
+  .scout-surge i small { font-size: 13px; }
+  .scout { max-height: calc(100vh - 70px); overflow-y: auto; }
+  .scout-foe { min-height: 20px; }
+  .panel h3 { margin: 8px 0 4px; font-size: 13px; }
+  .result-note { font-size: 14px; }
+  /* All the nights in one row, however many: name, score, and what was taken off under it. */
+  .scores { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); gap: 0 4px; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+  .scores li { flex-direction: column; align-items: center; border-bottom: 0; padding: 0; }
+  .stats { font-size: 13px; gap: 0 12px; }
+  .stats div { padding: 1px 0; }
+  /* On a phone a night is its name over its score, with what was taken off beside the score; and the
+     line of parts shares a row with the record. */
+  .scores li.has-loss { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+  .scores small { order: 3; flex-basis: auto; font-size: 13px; line-height: 1.1; }
+  /* The note and the level share a line. */
+  .result-note { display: inline; }
+  .result h3 { margin-top: 6px; }
+  .result-parts, .result-record { display: inline; }
+  .result-parts::after { content: ' · '; color: var(--ink-soft); font-weight: 400; }
+  .scores .loss-short { display: inline; }
+  .scores .loss-long { display: none; }
+  .result-parts { margin: 0; font-size: 13px; }
+  /* A phone has no room for the rule: the nights' own lines and the line of parts say it. */
+  .result-rule { display: none; }
+  .morning-loss { font-size: 13px; }
+  .result-total { margin: 8px 0 4px; font-size: 17px; }
+  .result-total b { font-size: 22px; }
+  .result-record { margin: 0 0 8px; font-size: 13px; }
+  .btn-big { min-height: 48px; min-width: 160px; font-size: 16px; }
+  .pause h1.ribbon { margin-bottom: 10px; }
+  .pause-note { margin-top: 7px; font-size: 13px; }
+  /* Low screens: the buttons on the left, the sound on the right. */
+  .pause-body { display: grid; grid-template-columns: auto minmax(200px, 250px); align-items: center; gap: 18px; }
+  .sound { gap: 2px; }
+  .sound .menu-pair { flex-direction: column; align-items: stretch; }
+  .sound .menu-pair .btn { flex: none; max-width: none; min-height: 40px; }
+  .slider { font-size: 13px; grid-template-columns: 62px 1fr 40px; }
+  .slider input { height: 26px; }
+  .menu-pair { gap: 7px; }
+  .menu { gap: 7px; }
+  .menu .btn { min-width: 220px; }
+  .menu-row .btn { min-width: 140px; }
+
+  .lands { gap: 8px; padding: 10px 16px; }
+  .lands-head h1 { font-size: 58px; }
+  .lands-head p { margin-top: 4px; font-size: 14px; }
+  .lands-head p::before, .lands-head p::after { width: 44px; }
+  /* No room for the castle between the name and the land: it stands at the side. */
+  .lands-hero { position: absolute; right: max(26px, env(safe-area-inset-right)); top: 12px; width: 132px; height: 122px; margin: 0; }
+  .lands-notice { font-size: 13px; padding: 5px 10px; }
+  .land { grid-template-columns: 96px 1fr; padding: 8px 12px; gap: 6px 10px; }
+  .land-picture { width: 96px; height: 64px; }
+  .land-road { top: 32px; height: 9px; }
+  .land-river { height: 12px; }
+  .land-castle { left: 42px; top: 18px; width: 26px; height: 28px; }
+  .land h2 { font-size: 21px; }
+  .land p { font-size: 13px; margin-top: 2px; }
+  .land .land-desc { display: none; }
+  .land .land-replaces { font-size: 13px; }
+  .land .btn-big { min-width: 0; }
+  .land .land-march { display: block; }
+  /* A phone's card has no line to spare: a closed land still says what opens it. */
+  .land .land-step { display: none; }
+  .land .land-locked { padding: 5px 10px; font-size: 13px; }
+  .lands-list.is-many { gap: 8px; }
+  .lands-list.is-many .land { padding: 7px 10px; gap: 4px; }
+  .lands-list.is-many .land-picture { width: 100%; height: 50px; }
+  .lands-list.is-many .land h2 { font-size: 19px; }
+  .lands-list.is-many .land .btn-big { min-height: 44px; }
+  .lands-list.is-many .land-castle { left: calc(50% - 13px); top: 10px; }
+  .lands-list.is-many .land .btn-wood { min-height: 36px; padding-top: 2px; padding-bottom: 2px; }
+  .lands-list.is-many .land-actions { gap: 5px 8px; }
+  .lands-list.is-many .land .btn-big { flex: 0 1 auto; }
+  .lands-list.is-many .land .land-replaces { flex: 1 1 90px; line-height: 1.25; }
+  .lands-list.is-many .replaces-long { display: none; }
+  .lands-list.is-many .replaces-short { display: inline; }
+  /* Three cards take the height: the name of the game and the castle beside it give some up. */
+  .lands.has-many { gap: 6px; padding-top: 6px; padding-bottom: 6px; }
+  .lands.has-many .lands-head h1 { font-size: 44px; line-height: 1.05; }
+  .lands.has-many .lands-head p { margin-top: 0; }
+  .lands.has-many .lands-hero { width: 84px; height: 78px; top: 4px; }
+
+  .king-fallen { padding: 3px 10px 3px 4px; gap: 6px; border-radius: 10px; }
+  .king-fallen-pic { width: 26px; height: 26px; }
+  .king-fallen b { font-size: 13px; }
+  .king-fallen span span { font-size: 13px; }
+  .king-fallen strong { font-size: 13px; }
+  .night-banner { top: 19%; gap: 0; padding: 8px 32px 10px; max-width: calc(100% - 16px); }
+  .night-banner b { font-size: 34px; }
+  /* The night, and who comes: whole, in one line or, on a night of many kinds from every side, in two. */
+  .night-banner p { font-size: 13px; line-height: 1.25; max-width: 100%; text-wrap: balance; }
+  .plaque-lesson { gap: 8px; max-width: 460px; }
+  .lesson-skip { min-height: 32px; padding: 2px 9px; font-size: 13px; }
+  .morning-lesson { font-size: 13px; padding-top: 2px; }
+}
+
+/* ---------- «Как играть» ---------- */
+
+.veil-help { z-index: 25; }
+.help { position: relative; width: min(760px, calc(100% - 32px)); display: flex; flex-direction: column; padding: 22px 26px 18px; overflow: hidden; text-align: left; }
+.help .card-close { color: var(--ink); }
+.help .card-close:hover { background: rgba(58, 42, 28, 0.12); color: var(--ink); }
+.help h1.ribbon { align-self: center; }
+.help-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 6px; color: var(--ink); font-size: 15px; line-height: 1.4; overscroll-behavior: contain; }
+.help-body p { margin: 0 0 6px; }
+.help-idea { font-size: 16px; }
+.help-rules { margin: 0 0 6px; padding-left: 20px; display: grid; gap: 5px; text-align: left; font-size: 14.5px; line-height: 1.35; }
+.help-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+.help-two h4 { margin: 0 0 4px; font-size: 14px; color: var(--ink); }
+.help-two .is-other { opacity: 0.75; }
+.help-keys { margin: 0; font-size: 13.5px; }
+.help-keys div { display: grid; grid-template-columns: minmax(110px, 44%) 1fr; gap: 8px; padding: 3px 0; border-bottom: 1px dashed rgba(58, 42, 28, 0.25); }
+.help-keys dt { font-weight: 800; }
+.help-keys dd { margin: 0; color: var(--ink-soft); }
+.help-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.help-list li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; min-height: 52px; }
+.help-list p { margin: 0; font-size: 14px; }
+.help-pic { width: 52px; height: 52px; }
+.help .menu-row { margin-top: 10px; }
+.lands-help {
+  position: absolute; left: 16px; bottom: 16px; min-height: 44px; padding: 6px 14px;
+  border: 0; border-radius: 10px; background: rgba(20, 14, 8, 0.55); color: var(--cream);
+  font: 700 15px var(--ui-font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.lands-help:hover { background: rgba(20, 14, 8, 0.75); }
+
+@media (max-height: 500px) {
+  .help { padding: 10px 14px 10px; width: min(820px, calc(100% - 20px)); max-height: calc(100% - 12px); }
+  .help h1.ribbon { margin-bottom: 4px; }
+  .help-body { font-size: 13px; }
+  .help-idea { font-size: 13.5px; }
+  .help-keys { font-size: 13px; }
+  .help-list li { grid-template-columns: 40px 1fr; min-height: 40px; }
+  .help-pic { width: 40px; height: 40px; }
+  .help-list p { font-size: 13px; }
+  .help .menu-row { margin-top: 6px; }
+  .lands-help { left: 10px; bottom: 8px; min-height: 40px; font-size: 13px; padding: 4px 10px; }
+}
+
+/* The loadout of the battle, in the pause and on the result: wrapped, never cut. */
+.battle-set { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; overflow-wrap: anywhere; }
+.battle-set > span { display: block; }
+.battle-set .set-perk { white-space: nowrap; }
+.set-icon { width: 1.25em; height: 1.25em; margin: -0.2em 3px -0.2em 0; object-fit: contain; vertical-align: -0.22em; }
+.result .battle-set { margin: -4px 0 10px; }
+@media (max-height: 500px) {
+  /* On a low screen the perks share a line with the level and the note below them: the pause must not grow a scroll. */
+  .battle-set { margin-top: 4px; font-size: 13px; }
+  .pause .battle-set, .pause .battle-set > span { display: inline; }
+  .pause .battle-set > span + span::before { content: ' · '; }
+  .result .battle-set { margin: -2px 0 6px; }
+  /* The pause of a low screen has no room to spare: the names without the icons, breaking where they must. */
+  .pause .set-icon { display: none; }
+  .pause .battle-set .set-perk { white-space: normal; }
+}
+
+/* ---------- The perks before a battle: four groups, one perk of each ---------- */
+.veil-loadout { z-index: 6; }
+.loadout { width: min(1240px, calc(100% - 32px)); display: flex; flex-direction: column; padding: 18px 20px 16px; overflow: hidden; text-align: left; }
+.lo-head { text-align: center; }
+.loadout h1.ribbon { font-size: 30px; margin-bottom: 6px; }
+.lo-lead { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); }
+.lo-tabs { display: none; }
+/* The groups stand in one row, all as tall as the tallest of them and never lower than their own cards: where the
+   window is too low for that the row scrolls, frames and cards together — a card never hangs out of its frame. */
+.lo-groups { flex: 1 1 auto; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: minmax(max-content, 1fr); gap: 10px; overflow-y: auto; overscroll-behavior: contain; }
+.g-economy { --g: #9a6a08; --g-soft: rgba(176, 122, 16, 0.12); --g-line: rgba(154, 106, 8, 0.55); }
+.g-king { --g: #2b4fa8; --g-soft: rgba(43, 79, 168, 0.1); --g-line: rgba(43, 79, 168, 0.5); }
+.g-army { --g: #a8392b; --g-soft: rgba(168, 57, 43, 0.1); --g-line: rgba(168, 57, 43, 0.5); }
+.g-fort { --g: #3f6350; --g-soft: rgba(63, 99, 80, 0.12); --g-line: rgba(63, 99, 80, 0.55); }
+.g-other { --g: #6b5640; --g-soft: rgba(107, 86, 64, 0.1); --g-line: rgba(107, 86, 64, 0.5); }
+.lo-group { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 8px; border-radius: 12px; border: 2px solid var(--g-line); background: var(--g-soft); }
+.lo-tag { align-self: flex-start; margin: 0; padding: 3px 12px 4px; border-radius: 999px; background: var(--g); color: #fff8e6; font-family: var(--ui-font); font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.lo-note { margin: 6px 2px 8px; min-height: 2.6em; font-size: 13.5px; line-height: 1.3; color: var(--ink-soft); }
+.lo-cards { display: flex; flex-direction: column; gap: 8px; }
+.lo-card { display: flex; flex-direction: column; gap: 6px; min-height: 64px; padding: 10px; border-radius: 10px; border: 2px solid rgba(58, 42, 28, 0.25); background: rgba(255, 255, 255, 0.38); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lo-card:hover { border-color: var(--g); }
+.lo-card.is-on { border-color: var(--gold-edge); background: linear-gradient(#fff3c4, #ffe08a); box-shadow: 0 0 0 2px var(--gold), 0 3px 0 var(--gold-edge); }
+.lo-card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lo-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6b4a2a, #3d2814); box-shadow: 0 0 0 2px var(--g), 0 0 0 3px rgba(0, 0, 0, 0.25); color: #fff3cf; }
+.lo-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lo-icon b { font-family: var(--head-font); font-size: 19px; line-height: 1; }
+.lo-name { flex: 1 1 0; min-width: 0; font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+.lo-mark { font-size: 13px; font-weight: 800; color: #5b3d05; white-space: nowrap; }
+.lo-desc { font-size: 14px; line-height: 1.35; }
+/* A perk that does nothing on the land of this battle: paler, with a tag that says so. It can still be taken. */
+.lo-card.is-idle { background: rgba(255, 255, 255, 0.2); }
+.lo-card.is-idle .lo-desc, .lo-card.is-idle .lo-icon { opacity: 0.6; }
+.lo-idle { align-self: flex-start; padding: 1px 8px; border-radius: 8px; background: rgba(58, 42, 28, 0.82); color: #ffe7a8; font-size: 13px; font-weight: 700; }
+/* A perk the land switches off: plainly out of play — grey, with no hand over it. */
+.lo-card.is-off { background: rgba(120, 110, 96, 0.16); border-style: dashed; cursor: not-allowed; }
+.lo-card.is-off:hover { border-color: rgba(58, 42, 28, 0.25); }
+.lo-card.is-off .lo-desc, .lo-card.is-off .lo-icon, .lo-card.is-off .lo-name { opacity: 0.5; filter: grayscale(0.8); }
+.lo-off { background: #7a2a1d; color: #ffe9d6; }
+.lo-land { font-weight: 700; }
+.lo-idle-short { display: none; }
+/* The words above the cards keep their room however tall the cards are: the cards scroll, the words do not give way. */
+.lo-tag, .lo-note { flex: none; }
+.help-march { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--gold-edge); background: rgba(255, 224, 138, 0.45); }
+.help-march p:last-child { margin-bottom: 0; }
+.lo-empty { margin: 0; padding: 14px 10px; border-radius: 10px; border: 2px dashed rgba(58, 42, 28, 0.3); font-size: 14px; color: var(--ink-soft); text-align: center; }
+.lo-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.lo-count { flex: 1 1 auto; margin: 0; text-align: center; font-size: 15px; font-weight: 700; color: var(--ink-soft); }
+.lo-refused { color: #8a2a1d; }
+.lo-key { font-size: 13px; font-weight: 700; opacity: 0.7; }
+/* The cursor of the keys: a blue frame, unlike the gold of what is taken, so that both are read at once. */
+.lo-card.is-cursor, .lo-foot .btn.is-cursor { outline: 3px solid #2b6fd6; outline-offset: 2px; }
+.lo-card.is-cursor { background-color: rgba(255, 255, 255, 0.7); }
+.lo-keys { flex: none; margin: 0; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 1000px) { .lo-keys { display: none; } }
+
+@media (max-height: 500px) {
+  /* A phone on its side: the whole screen; the groups are tabs, one group's perks in a row under them. */
+  .loadout {
+    width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none;
+    padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  .lo-head { display: none; }
+  .lo-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 6px; }
+  .lo-tab { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; min-height: 48px; padding: 3px 9px; border-radius: 10px; border: 2px solid var(--g-line); background: var(--g-soft); color: var(--ink); font: inherit; text-align: left; }
+  .lo-tab b { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--g); }
+  .lo-tab small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
+  .lo-tab:not(.has-pick) small { font-weight: 400; opacity: 0.7; }
+  .lo-tab.is-on { border-color: var(--g); background: var(--g); color: #fff8e6; }
+  .lo-tab.is-on b { color: #fff8e6; }
+  .lo-group { display: none; padding: 0; border: 0; background: none; }
+  .lo-group.is-tab { display: flex; }
+  .lo-group .lo-tag { display: none; }
+  .lo-note { min-height: 0; margin: 0 2px 6px; font-size: 13px; }
+  .lo-cards { flex-direction: row; align-items: flex-start; }
+  .lo-card { flex: 1 1 0; min-width: 0; max-width: 340px; padding: 8px; gap: 4px; }
+  .lo-name { font-size: 15px; }
+  .lo-desc { font-size: 13px; line-height: 1.3; }
+  .lo-empty { flex: 1 1 auto; }
+  .lo-foot { margin-top: 6px; }
+  .lo-foot .btn { min-width: 0; min-height: 44px; }
+  .lo-foot .btn-big { min-width: 150px; font-size: 17px; }
+  .lo-count { font-size: 13.5px; }
+}
+
+/* A picture borrowed from another variant of the building: a badge of the variant's own colour and letter. */
+.pic { position: relative; }
+.pic-badge { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 1.5px var(--wood-edge); color: #fff; font-size: 13px; line-height: 1; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.6); }
+.morning-perk { font-size: 1em; }
+
+.scout-bound { margin: 4px 0 0; font-size: 13px; line-height: 1.3; font-weight: 700; color: #8a4a12; }
+
+/* A low desk window: the perks need the height more than the heading does. */
+@media (max-height: 760px) and (min-height: 501px) {
+  .loadout { padding-top: 12px; padding-bottom: 12px; }
+  .loadout h1.ribbon { display: none; }
+  .lo-lead { margin-bottom: 8px; }
+  .lo-note { min-height: 0; margin-bottom: 6px; }
+  .lo-cards { gap: 6px; }
+  .lo-card { padding: 8px 10px; gap: 4px; }
+  .lo-icon { width: 30px; height: 30px; }
+  .lo-desc { font-size: 13.5px; line-height: 1.3; }
+  .lo-foot { margin-top: 8px; }
+}
+
+@media (max-height: 500px) {
+  /* Three variants on a low screen: the card is wider and says less above them, so that the third is in sight or nearly. */
+  .card:has(.offers.is-many) { width: min(440px, 54%); }
+  .card-title.is-many p { display: none; }
+  .card:has(.offers.is-many) .card-head { min-height: 40px; margin-bottom: 6px; }
+  .offers.is-many { gap: 5px; }
+  .offers.is-many .offer { padding: 5px 8px; }
+}
+
+/* Painted icons of the perks and emblems of the groups, where the art has them. */
+.lo-icon.is-painted { display: block; width: 44px; height: 44px; background: none; box-shadow: none; border-radius: 0; overflow: hidden; }
+.lo-icon.is-painted img { display: block; width: 100%; height: 100%; min-height: 0; max-height: 100%; object-fit: contain; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.35)); }
+.lo-emblem { width: 22px; height: 22px; margin: -4px 6px -4px -4px; object-fit: contain; vertical-align: middle; }
+/* Four perks in a group on a desk of usual height: the compact cards. */
+@media (max-height: 960px) and (min-height: 501px) {
+  .loadout { padding-top: 12px; padding-bottom: 12px; }
+  .loadout h1.ribbon { font-size: 24px; padding: 3px 30px 5px; margin-bottom: 4px; }
+  .lo-lead { margin-bottom: 8px; }
+  .lo-note { min-height: 0; margin-bottom: 6px; }
+  .lo-cards { gap: 6px; }
+  .lo-card { padding: 7px 10px; gap: 3px; min-height: 0; }
+  .lo-icon { width: 30px; height: 30px; }
+  .lo-icon.is-painted { width: 36px; height: 36px; }
+  .lo-desc { font-size: 13.5px; line-height: 1.28; }
+  .lo-foot { margin-top: 8px; }
+}
+@media (max-height: 760px) and (min-height: 501px) { .loadout h1.ribbon { display: none; } }
+@media (max-height: 500px) {
+  .lo-icon.is-painted { width: 34px; height: 34px; }
+  .lo-emblem { width: 16px; height: 16px; margin: -2px 4px -2px 0; }
+  /* Four perks of a group in one row: narrower cards, the same texts. */
+  .lo-card-head { gap: 6px; }
+  .lo-name { overflow-wrap: normal; }
+}
+
+/* A narrow phone: four cards in a row leave no room for the word beside the tick. */
+@media (max-height: 500px) { .lo-mark-word { display: none; } .lo-mark { font-size: 16px; } .lo-idle-long { display: none; } .lo-idle-short { display: inline; } .lo-idle { padding: 0 6px; } }
+
+.record-set { font-weight: 400; font-size: max(13px, 0.86em); opacity: 0.85; }
+
+/* A perk that opens buildings: each named on a line of its own, with its small picture. */
+.lo-opens { display: flex; flex-direction: column; gap: 3px; }
+.lo-opens-lead { opacity: 0.75; font-size: 0.92em; }
+.lo-open { display: flex; align-items: flex-start; gap: 6px; }
+.lo-open-pic { flex: none; width: 26px; height: 26px; object-fit: contain; margin-top: 1px; }
+.lo-gain, .lo-price { display: block; }
+.lo-price { margin-top: 3px; color: #8a3b24; }
+/* The tag of the perk that opened a variant, on the build card. */
+.offer-perk { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 1px 7px 1px 3px; border-radius: 10px; background: rgba(120, 82, 20, 0.14); font-size: 13px; font-weight: 700; color: #6b4a12; vertical-align: middle; white-space: nowrap; }
+.offer-perk img { width: 18px; height: 18px; object-fit: contain; }
+@media (max-height: 500px) { .lo-opens-lead { display: none; } .lo-open-pic { width: 22px; height: 22px; } }
+/* On a phone what a perk opens is read across the whole card: the picture stands in the first line, the words run under it. */
+@media (max-height: 500px) { .lo-opens:not(.lo-trade) .lo-open { display: block; } .lo-opens:not(.lo-trade) .lo-open-pic { float: left; margin: 0 5px 0 0; } }
+
+/* A desk of small height: the cards of the perks at their tightest. */
+@media (max-height: 760px) and (min-height: 501px) {
+  .lo-opens-lead { display: none; }
+  .lo-desc { font-size: 13px; line-height: 1.2; }
+  .lo-card { padding-top: 5px; padding-bottom: 5px; }
+  .lo-cards { gap: 5px; }
+  .lo-open-pic { width: 22px; height: 22px; }
+}
+
+/* The result with its perks: on a desk of usual height the perks and the level share a line and the gaps are tighter, so that the buttons stay in sight. */
+@media (max-height: 900px) and (min-height: 501px) {
+  /* Wider, so that what a night lost is told in one line under its score. */
+  .panel.result { width: min(900px, calc(100% - 32px)); }
+  .result h1.ribbon { font-size: 30px; }
+  .result .battle-set, .result .battle-set > span { display: inline; }
+  .result h3 { margin: 10px 0 5px; }
+  .result .scores { font-size: 15px; gap: 2px 22px; }
+  .result .scores li, .result .stats div { padding: 2px 0; }
+  .result-total { margin: 10px 0 10px; }
+  .result .result-parts { margin: -6px 0 4px; }
+  .result .result-rule { margin-bottom: 8px; }
+  .result .result-record { margin: 0 0 10px; }
+}
+/* On a phone the perks stand in the line of the note, without their icons, and the record is a number alone. */
+@media (max-height: 500px) {
+  /* The perks on a line of their own, each name whole; the level, where there is one to name, after them. */
+  .result .battle-set, .result .battle-set > span { display: inline; }
+  .result .battle-set::before { content: '\A'; white-space: pre; }
+  .result .set-icon, .result .record-set { display: none; }
+}
+
+/* The settings of the first screen: a link in the free corner, and a small panel. */
+.lands-settings { left: 16px; top: 16px; bottom: auto; }
+/* The switch of the language: the top right corner of the first screen. */
+.lands-lang { left: auto; right: 16px; top: 16px; bottom: auto; }
+/* On a phone the castle stands in that corner: the switch goes to the top left, past the settings. */
+@media (max-height: 500px) { .lands-lang { left: 120px; right: auto; top: 8px; bottom: auto; } }
+.veil-settings { z-index: 26; }
+.settings { display: flex; flex-direction: column; gap: 10px; align-items: stretch; text-align: left; }
+.settings h1.ribbon { align-self: center; font-size: 28px; }
+.settings-note { margin: 0; font-size: 14px; line-height: 1.35; color: var(--ink-soft); }
+.settings-nick { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.settings-nick input { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 6px 10px; border-radius: 8px; border: 2px solid rgba(58, 42, 28, 0.4); background: #fff8e6; color: var(--ink); font: 16px var(--ui-font); user-select: text; -webkit-user-select: text; }
+@media (max-height: 500px) {
+  .lands-settings { left: 10px; top: 8px; bottom: auto; }
+  .settings { gap: 6px; padding-top: 10px; padding-bottom: 10px; }
+  .settings h1.ribbon { font-size: 20px; margin-bottom: 0; }
+  .settings-note { font-size: 13px; line-height: 1.25; }
+}
+
+/* A phone, with every text at 13 points or more: the result drops its two headings (the row of nights
+   and the table say what they are), so that ten nights and the buttons stay on the screen. */
+@media (max-height: 500px) {
+  .result h3 { display: none; }
+  .result .scores { margin-top: 6px; }
+  .result .scores li, .result .scores li.has-loss { justify-content: flex-start; }
+  .result .stats { margin-top: 6px; }
+}
+
+/* What a squad is for: small tags of a word or two. */
+.role-tags { display: inline-flex; flex-wrap: wrap; gap: 3px 4px; vertical-align: middle; }
+.offer-text .role-tags { display: flex; margin-top: 3px; }
+.role-tags i { font-style: normal; font-size: 13px; font-weight: 700; line-height: 1.2; padding: 1px 7px; border-radius: 999px; background: rgba(43, 79, 168, 0.14); color: #23407f; white-space: nowrap; }
+.order-who { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* An enemy met for the first time, in the scouts' list. */
+.scout-new { display: grid; grid-template-columns: max-content 1fr; gap: 6px; align-items: start; margin: 5px 0 0; padding: 5px 7px; border-radius: 8px; background: rgba(176, 72, 28, 0.12); font-size: 13px; line-height: 1.3; max-width: 400px; }
+.scout-new b { color: #8a3a12; }
+.night-banner .night-banner-warn { color: #ffd9a8; max-width: 620px; }
+/* A banner with such a word stays as long as the word takes to read. */
+.night-banner.has-warn { animation-duration: 6s; }
+/* The eye, named. */
+.btn-scout:has(.scout-label) { width: auto; padding: 0 12px; gap: 8px; display: inline-flex; align-items: center; }
+.scout-label { font-size: 14px; font-weight: 700; }
+@media (max-height: 500px) { .btn-scout:has(.scout-label) { padding: 0 9px; gap: 6px; } .scout-label { font-size: 13px; } }
+
+/* The first sight of the perks: what is picked may be played at once. */
+.lo-intro { display: inline-block; padding: 5px 14px; border-radius: 14px; background: #2f6b22; color: #fff; font-size: 14px; font-weight: 700; }
+/* The perk taken in a group, on its tab. */
+.lo-tab small { display: flex; align-items: center; gap: 5px; }
+.lo-tab-icon .lo-icon, .lo-tab-icon .lo-icon.is-painted { width: 20px; height: 20px; }
+.lo-tab-icon .lo-icon svg { width: 14px; height: 14px; }
+.lo-tab-icon .lo-icon b { font-size: 13px; }
+@media (max-height: 500px) { .lo-intro { font-size: 13px; padding: 3px 12px; } }
+
+/* A word of advice on a battle lost by one who has never won. */
+.result-advice { margin: 2px auto 8px; max-width: 620px; padding: 6px 12px; border-radius: 10px; background: rgba(47, 107, 34, 0.14); color: #23521a; font-size: 14px; font-weight: 700; line-height: 1.3; }
+@media (max-height: 500px) { .result-advice { margin: 2px auto 4px; padding: 3px 10px; font-size: 13px; line-height: 1.25; } }
+
+/* A night of the result, asked what its score was made of. */
+.scores li { cursor: pointer; }
+.scores li.is-asked { background: rgba(255, 207, 74, 0.35); border-radius: 6px; }
+.night-why { margin: 4px 0 0; font-size: 13px; font-weight: 700; line-height: 1.25; color: #6b3a1c; }
+
+/* A short press on «Начать ночь»: the word that says to hold it flashes. */
+.btn-night.is-nudged .btn-night-text small { animation: nudge 0.7s ease-in-out 2; color: #ffe07a; opacity: 1; font-weight: 800; }
+@keyframes nudge { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.35); } 60% { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .btn-night.is-nudged .btn-night-text small { animation: none; text-decoration: underline; } }
+
+/* A phone: nothing that is pressed is lower than 44 points; the card begins clear of the buttons of the corner;
+   the morning's line of what was lost shares its row. */
+@media (max-height: 500px) {
+  /* A land's switch stands beside «В бой», and what the level means is left to the battle itself. */
+  /* With a battle waiting the card holds three things to press: «Продолжить» in one line, «Новый бой» and the switch in a row under it. */
+  .land [data-testid="continue"] { font-size: 14px; line-height: 1.1; padding: 2px 6px; max-width: 100%; min-width: 0; }
+  .land { min-width: 0; }
+  .land .land-actions { min-width: 0; }
+  .land [data-testid="new-battle"] { min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 14px; }
+  .land .land-actions { gap: 6px; }
+  .lands-help { min-height: 44px; }
+  .lesson-skip { min-height: 44px; }
+  .sound .menu-pair .btn { min-height: 44px; }
+  .slider input[type="range"] { min-height: 44px; }
+  .morning-loss { flex-basis: auto; }
+}
+
+/* A phone: the result never grows past the screen — what does not fit scrolls, the buttons stay in reach. */
+@media (max-height: 500px) {
+  .panel.result { max-height: calc(100% - 12px); overflow-y: auto; }
+  .result-advice { display: block; }
+}
+.lo-locks { display: block; color: #8a3b24; }
+.help-sub { margin: 8px 0 4px; font-size: 14px; color: var(--ink); }
+.lo-gives { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.lo-gives .lo-open { align-items: center; gap: 4px; }
+.lo-gives .lo-opens-lead { display: inline; font-size: inherit; }
+
+/* ---------- The mutations of a battle: a strip under the groups of perks; on a phone, a tab of its own ---------- */
+.g-mutations { --g: #9a2b2b; --g-soft: rgba(154, 43, 43, 0.1); --g-line: rgba(154, 43, 43, 0.5); }
+.lo-muts { position: relative; flex: none; display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 6px 8px; border-radius: 12px; border: 2px solid var(--g-line); background: var(--g-soft); }
+.lo-muts-tag { flex: none; align-self: center; }
+.lo-muts-row { flex: 1 1 0; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.lo-mut { position: relative; display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 44px; padding: 3px 8px; border-radius: 10px; border: 2px solid rgba(58, 42, 28, 0.25); background: rgba(255, 255, 255, 0.38); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lo-mut:hover { border-color: var(--g); }
+.lo-mut .lo-icon { width: 30px; height: 30px; }
+.lo-mut .lo-icon.is-painted { width: 34px; height: 34px; }
+.lo-mut-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.lo-mut-name { font-size: 14px; line-height: 1.12; }
+.lo-mut-pct { font-size: 13px; line-height: 1.2; color: #8a3b24; white-space: nowrap; }
+.lo-mut.is-on { border-color: var(--g); background: linear-gradient(#ffe9df, #f6c3b3); box-shadow: 0 0 0 2px var(--g); }
+.lo-mut-mark { flex: none; font-size: 15px; font-weight: 800; color: #7a1d1d; }
+.lo-mut.is-cursor { outline: 3px solid #2b6fd6; outline-offset: 2px; }
+/* What the mutation under the pointer does: a line over the strip, in nobody's way and taking no room. */
+/* What a mutation does, in words: at a desk in the foot of the screen (`.lo-told`), on a phone under the tiles of its tab — never over the cards. */
+.lo-mut-desc { display: none; }
+.lo-mut-desc-pct { white-space: nowrap; color: #8a3b24; }
+.lo-foot-words { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; }
+.lo-foot-words.is-away { display: none; }
+.lo-told { font-size: 13.5px; font-weight: 400; line-height: 1.3; color: var(--ink); text-align: left; }
+.lo-told b { font-weight: 800; }
+.lo-muts-closed { margin: 0; font-size: 14px; color: var(--ink-soft); }
+.lo-start-words { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.lo-times { font-size: 13px; font-weight: 700; }
+@media (max-height: 500px) {
+  .lo-groups.is-away { display: none; }
+  .lo-muts { display: none; flex: 1 1 auto; min-height: 0; flex-direction: column; align-items: stretch; gap: 6px; margin: 0; padding: 0; border: 0; background: none; }
+  .lo-muts.is-tab { display: flex; }
+  .lo-muts-tag { display: none; }
+  .lo-muts-row { flex: none; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lo-mut { min-height: 48px; }
+  .lo-mut-desc, .lo-mut-desc.is-told { flex: none; min-height: 0; display: block; position: static; margin: 0 2px; padding: 0; background: none; box-shadow: none; color: var(--ink); font-size: 13.5px; }
+  .lo-mut-desc-pct { color: #8a3b24; }
+  .lo-muts-closed { padding: 14px 10px; text-align: center; }
+  .lo-foot .btn-big .lo-times { font-size: 13px; }
+}
+/* The mutations among the perks of a battle: ringed in red. */
+.hud-perk.is-mutation .lo-icon { border-radius: 50%; box-shadow: 0 0 0 2px #d2493a; }
+.hud-perks-button { position: relative; }
+.hud-muts-badge { display: none; }
+.hud-muts-head { margin: 6px 0 2px; color: #8a2a1d; }
+.hud-muts-head::first-letter { text-transform: uppercase; }
+.set-times { color: #8a2a1d; white-space: nowrap; }
+@media (max-height: 500px) {
+  .hud-perks-button.has-mutations { box-shadow: 0 0 0 2px #d2493a; }
+  .hud-perks-button:not(.only-mutations) .hud-perk.is-mutation { display: none; }
+  .hud-muts-badge { display: block; position: absolute; right: -4px; bottom: -6px; padding: 0 4px; border-radius: 8px; background: #b5382b; color: #fff; font-size: 13px; font-weight: 800; line-height: 16px; }
+}
+.record-muts { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: -0.3em; }
+.record-mut { width: 20px; height: 20px; object-fit: contain; border-radius: 50%; box-shadow: 0 0 0 1.5px #d2493a; }
+.record-mut.is-letter { display: inline-grid; place-items: center; background: #7a1d1d; color: #fff; font-size: 13px; }
+/* The loadout of a battle told short where there is no room for the names. */
+.set-short { display: none; }
+@media (max-height: 900px) and (min-height: 501px) { .result .battle-set > span + span::before { content: ' · '; } }
+@media (max-height: 500px) {
+  .result .battle-set > span + span::before { content: ' · '; }
+  .battle-set.has-mutations .set-long { display: none; }
+  .battle-set.has-mutations .set-short { display: inline; }
+}
+/* Five tabs on a narrow phone: the emblems give their room to the words. */
+@media (max-height: 500px) and (max-width: 760px) { .loadout.has-muts .lo-tab .lo-emblem { display: none; } }
+/* With the strip of mutations under them the groups have less height: on a low desk the heading and the notes give way. */
+@media (max-height: 840px) and (min-height: 501px) {
+  .loadout.has-muts h1.ribbon { display: none; }
+  .loadout.has-muts .lo-note { display: none; }
+  .loadout.has-muts .lo-tag { margin-bottom: 6px; }
+}
+@media (max-height: 760px) and (min-height: 501px) {
+  .loadout.has-muts .lo-lead { display: none; }
+  .loadout.has-muts .lo-card { padding-top: 4px; padding-bottom: 4px; gap: 2px; }
+  .loadout.has-muts .lo-cards { gap: 4px; }
+  .loadout.has-muts .lo-icon.is-painted { width: 32px; height: 32px; }
+  .loadout.has-muts .lo-muts { margin-top: 6px; padding: 4px 8px; }
+  .loadout.has-muts .lo-foot { margin-top: 6px; }
+}
+/* A narrow phone: the note of the group and the small pictures of what a perk opens give their room to the words. */
+@media (max-height: 500px) and (max-width: 760px) {
+  .lo-group .lo-note { display: none; }
+  .lo-open-pic { display: none; }
+}
+
+/* The notes over every building at once: dark plates with a pale edge, read on the day's grass and in the night alike. */
+.pills { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pill {
+  position: absolute; box-sizing: border-box; height: 38px; padding: 2px 7px; border-radius: 8px;
+  background: rgba(24, 17, 10, 0.86); border: 1px solid rgba(255, 233, 180, 0.55); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  color: var(--cream); text-align: center; white-space: nowrap; overflow: hidden; line-height: 1.15;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.pill b { font: 700 13px var(--ui-font); color: #fff3d6; }
+.pill span { font: 600 11.5px var(--ui-font); color: #e6dcc4; }
+.pill i { font-style: normal; }
+.pill .coin { display: inline-block; width: 10px; height: 10px; border-width: 1px; box-shadow: none; vertical-align: -1px; margin-right: 2px; }
+.pill-price { color: var(--gold); font-weight: 700; }
+.pill-price.is-short { color: #a99f8c; font-weight: 600; }
+.pill-price.is-short .coin { filter: grayscale(1) brightness(0.8); }
+.pill-max { color: #b9d59a; }
+.pill.is-ruined { border-style: dashed; }
+.pill.is-ruined span { color: #e7a58f; }
+.btn-info.is-on { background: linear-gradient(#ffe489, var(--gold) 45%, var(--gold-lo)); color: #3a2408; }
+
+/* The smallest phones: the cards reach the foot of the screen, and «Как играть» goes up under «Настройки», clear of them. */
+@media (max-height: 380px) {
+  .lands-help:not(.lands-settings) { bottom: auto; top: 54px; }
+  .lands-settings { top: 6px; }
+}
+
+/* A phone tells of a mutation under its tiles, in the tab of the mutations; the foot keeps its own words. */
+@media (max-height: 500px) {
+  .lo-told { display: none; }
+  .lo-foot-words.is-away { display: flex; }
+}
+
+/* The foot at a desk: its buttons keep their one line and their height, whatever is said between them — a button that wraps takes the height from the cards. */
+@media (min-height: 501px) {
+  .lo-foot .btn { flex: none; white-space: nowrap; }
+}
+/* A narrow desk: the mark of a taken perk is the tick alone, so a long name is not broken in the middle of the word. */
+@media (max-width: 1100px) and (min-height: 501px) {
+  .lo-mark-word { display: none; }
+  .lo-mark { font-size: 16px; }
+  .lo-name { font-size: 15px; }
+}
+
+/* A spot that takes two kinds of building: where the offers of the second kind begin. */
+.offer.is-turn { box-shadow: -3px 0 0 0 var(--gold-edge); margin-left: 4px; }
+/* At a desk the two kinds stand side by side, the spot's own on the left: four offers in one column would not fit the height. */
+@media (min-height: 501px) and (min-width: 900px) {
+  .card:has(.offers.is-both) { width: min(720px, calc(100% - 48px)); }
+  .offers.is-both { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: row dense; align-items: stretch; }
+  .offers.is-both .offer { grid-column: 1; }
+  .offers.is-both .offer.is-second { grid-column: 2; }
+  .offers.is-both .offer.is-turn { box-shadow: none; margin-left: 0; }
+}
+
+/* ---- A phone on its side: the interface small, and the squads foldable ---- */
+/* What only a phone shows. */
+.surge-foes, .squads-fold, .look-icon { display: none; }
+@media (max-height: 500px) {
+  /* The top: one thin strip. */
+  .top { gap: 4px 6px; padding-right: calc(var(--corner-w, 132px) + 6px); }
+  .topbar { flex-wrap: nowrap; gap: 3px; }
+  .chip { min-height: 32px; padding: 2px 7px; gap: 5px; font-size: 13px; border-radius: 8px; border-width: 1.5px; box-shadow: inset 0 1px 0 rgba(255, 222, 170, 0.32), 0 2px 0 var(--wood-edge), 0 4px 8px rgba(0, 0, 0, 0.35); }
+  .chip-gold b { font-size: 15px; min-width: 1em; }
+  .coin { width: 15px; height: 15px; }
+  .sun, .moon { width: 13px; height: 13px; }
+  .meter { width: 46px; height: 10px; }
+  .chip-num { min-width: 1.9em; }
+  .surge-gates i { width: 15px; height: 15px; font-size: 13px; }
+  /* The enemies left: on the plate of the waves, behind a line; a plate of their own only on a night with no waves told. */
+  .surge-foes { display: inline; padding-left: 6px; border-left: 1px solid rgba(255, 231, 168, 0.35); color: #ffd0c6; }
+  .topbar:has(.chip-surge) .chip-enemies { display: none; }
+  .news { top: calc(max(var(--gap), env(safe-area-inset-top)) + 36px); }
+
+  /* The corner: a finger's worth each, no more. */
+  .corner-buttons { gap: 4px; }
+  .btn-square { width: 40px; min-width: 40px; height: 40px; min-height: 40px; }
+  .hud-perks-button { width: 40px; min-width: 40px; height: 40px; min-height: 40px; grid-template-columns: 18px 18px; gap: 1px; }
+  .hud-perks-button.n-1 { grid-template-columns: 30px; }
+  .hud-perks-button.n-2 { grid-template-columns: 18px 18px; }
+  .hud-perks-button .lo-icon, .hud-perks-button .lo-icon.is-painted { width: 18px; height: 18px; }
+  .hud-perks-button.n-1 .lo-icon, .hud-perks-button.n-1 .lo-icon.is-painted { width: 30px; height: 30px; }
+  .hud-perks-list { top: 44px; max-height: calc(100vh - 56px); }
+  .icon-pause { width: 14px; height: 16px; border-left-width: 4px; border-right-width: 4px; }
+  .icon-eye { width: 21px; height: 12px; }
+  .btn-scout .scout-label { font-size: 13px; }
+
+  /* The squads: one line of small badges — the picture, the count on its lower edge — that runs sideways
+     under a finger when it is longer than the screen; and a button that folds the line into itself. */
+  .squads { flex: 0 1 auto; max-width: 100%; flex-wrap: nowrap; gap: 3px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; pointer-events: auto; touch-action: pan-x; padding: 0 0 3px; }
+  .squads::-webkit-scrollbar { display: none; }
+  .squad { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; gap: 0; border-radius: 9px; border-width: 1.5px; box-shadow: inset 0 1px 0 rgba(255, 222, 170, 0.28), 0 2px 0 var(--wood-edge); }
+  .squad-disc { width: 26px; height: 26px; margin-top: -9px; }
+  .squad-pic { height: 30px; }
+  .squad-text { position: absolute; left: 0; right: 0; bottom: 0; align-items: center; }
+  .squad-text b { font-size: 13px; line-height: 14px; padding: 0 3px; border-radius: 5px; background: rgba(20, 12, 6, 0.78); }
+  .squad-all { width: 40px; min-width: 40px; padding: 0; font-size: 13px; }
+  /* The last in the row as the page is written (the first badge is still the first squad), the first to the eye. */
+  .squads-fold { display: flex; order: -1; flex-direction: row; align-items: center; justify-content: center; gap: 3px; }
+  .squads-fold b { font-size: 13px; }
+  .fold-arrow { width: 7px; height: 7px; border-left: 2.5px solid var(--cream); border-bottom: 2.5px solid var(--cream); transform: rotate(45deg); margin-left: 3px; }
+  .squads.is-folded .fold-arrow { transform: rotate(-135deg); margin-left: 0; margin-right: 3px; }
+  .squads.is-folded > .squad:not(.squads-fold):not(.is-chosen) { display: none; }
+  .squads.is-folded > .squad-all { display: none; }
+  .squads.is-folded { flex: 0 1 auto; }
+
+  /* The bottom: the look at the land a round button with a sign, the king's ability a small one. */
+  .actions { gap: 6px; }
+  .actions .btn-wood { min-height: 40px; padding: 4px 10px; font-size: 13px; }
+  .actions .btn-round { width: 40px; min-width: 40px; height: 40px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .btn-round .look-text { display: none; }
+  .btn-round .look-icon { display: block; }
+  /* A crown: to the king. */
+  .look-icon.is-king { width: 20px; height: 15px; background: var(--gold); clip-path: polygon(0 100%, 0 18%, 26% 58%, 50% 0, 74% 58%, 100% 18%, 100% 100%); }
+  /* A sheet with its corners marked: the whole land. */
+  .look-icon.is-map { width: 20px; height: 15px; border: 2.5px solid var(--cream); border-radius: 3px; background: linear-gradient(var(--cream), var(--cream)) center / 6px 5px no-repeat; }
+  .btn-ability { width: 56px; height: 56px; border-width: 2px; }
+  .btn-ability-face { line-height: 1.1; }
+  .btn-ability-face b { font-size: 13px; letter-spacing: -0.2px; }
+  .btn-ability-face small { font-size: 13px; }
+  .btn-night { min-width: 140px; min-height: 44px; padding: 3px 10px; }
+  .btn-night-text b { font-size: 15px; }
+
+  /* The card of a spot starts under the thinner top. */
+  .card { top: calc(max(var(--gap), env(safe-area-inset-top)) + 46px); max-height: calc(100% - max(var(--gap), env(safe-area-inset-top)) - 46px - max(var(--gap), env(safe-area-inset-bottom))); }
+
+  /* The result: the ribbon, and its note under it, in the middle. */
+  .panel.result { padding-top: 8px; padding-bottom: 8px; }
+  .result h1.ribbon { display: table; margin: 0 auto 3px; font-size: 22px; padding: 2px 26px 3px; }
+  .result .result-note { display: block; text-align: center; }
+  .result .battle-set::before { content: none; }
+  .result-total { margin: 4px 0 2px; }
+  .result .menu-row { margin-top: 4px; }
+  .result .menu-row .btn { min-height: 44px; }
+}
+
+/* A road that opens tonight: a line of the morning's plaque, as plain as the line of what the night cost. */
+.morning-road { flex-basis: 100%; font-size: 13px; font-weight: 700; color: #8a3a2a; }
+
+/* The scouts have news of a road that opens tonight and the list has not been looked at today: a mark on their button. */
+.btn-scout { position: relative; }
+.scout-mark { position: absolute; top: -4px; right: -4px; width: 13px; height: 13px; border-radius: 50%; background: #e2533a; border: 2px solid #fff3cf; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); animation: scout-mark 1.2s ease-in-out infinite; }
+@keyframes scout-mark { 50% { transform: scale(1.25); } }
